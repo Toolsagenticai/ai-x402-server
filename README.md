@@ -27,4 +27,7 @@
 ## Operational Notes
 
 - Use client timeouts of at least 240s to 300s for heavy routes (`/generate-9-16`, `/scrape-markdown`).
-- Managed via PM2 (`ai-api-server`, `cloudflare-tunnel`, `x402-tg-*`).
+- Core services (`ai-api-server`, `cloudflare-tunnel`, plus `pm2-logrotate`) run via PM2; paywall check on `POST /sql-formatter` returns `402` without payment.
+- Scheduled Telegram digests run via `launchd` (`com.toolsagenticai.x402-digest`), replacing legacy `x402-tg-*` PM2 processes.
+- Paid endpoint verification uses `scripts/smoke_paid_1by1.py` (with `fixtures/smoke_ocr_bg.png`) and `check_pricing.py`.
+- Excluded from Git: `.env`, `venv/`, `.pm2/`, and runtime logs/states (`logs/*.jsonl`, `logs/*_state.json`).
