@@ -14,3 +14,7 @@ logs/
 __pycache__/
 venv/
 static/index.html.bak.*
+.DS_Store
+_archive*/
+_backups/
+backups/
