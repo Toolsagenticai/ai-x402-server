@@ -1,0 +1,172 @@
+import asyncio
+import os
+import io
+import gc
+import base64
+import httpx
+import ollama
+from bs4 import BeautifulSoup
+from markdownify import markdownify as md
+from rembg import remove, new_session
+_rembg_session = new_session("isnet-general-use")
+from PIL import Image
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import Response
+from pydantic import BaseModel
+from dotenv import load_dotenv
+
+from x402.http import FacilitatorConfig, HTTPFacilitatorClient, PaymentOption
+from x402.http.middleware.fastapi import PaymentMiddlewareASGI
+from x402.http.types import RouteConfig
+from x402.mechanisms.evm.exact import ExactEvmServerScheme
+from x402.server import x402ResourceServer
+
+load_dotenv()
+
+PAY_TO = os.getenv("PAY_TO")
+NETWORK = "eip155:8453"
+FACILITATOR_URL = "https://facilitator.payai.network"
+
+app = FastAPI(title="MacMini M4 AI Micro-Services", version="1.0.0")
+
+facilitator = HTTPFacilitatorClient(FacilitatorConfig(url=FACILITATOR_URL))
+server = x402ResourceServer(facilitator)
+server.register(NETWORK, ExactEvmServerScheme())
+
+routes = {
+    "POST /scrape-markdown": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
+        description="Clean Web-to-Markdown scraper using residential IP. Input JSON: {'url': 'https://...'}",
+        mime_type="application/json",
+    ),
+    "POST /remove-bg": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.003", network=NETWORK)],
+        description="Fast AI background remover returning transparent PNG. Input JSON: {'image_base64': '...'}",
+        mime_type="image/png",
+    ),
+    "POST /token-security": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.02", network=NETWORK)],
+        description="Smart contract & token security risk audit in JSON. Input JSON: {'contract_code': '...'}",
+        mime_type="application/json",
+    ),
+    "POST /generate-9-16": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.02", network=NETWORK)],
+        description="Vertical 9:16 thumbnail image generator (768x1344) for Shorts/Reels. Input JSON: {'prompt': '...'}",
+        mime_type="image/png",
+    ),
+}
+
+app.add_middleware(PaymentMiddlewareASGI, routes=routes, server=server)
+
+class ScrapeReq(BaseModel):
+    url: str
+
+class BgReq(BaseModel):
+    image_base64: str
+
+class AuditReq(BaseModel):
+    contract_code: str
+
+class ImageReq(BaseModel):
+    prompt: str
+
+@app.get("/")
+def health_check():
+    return {"status": "online", "hardware": "Apple M4 16GB", "services": list(routes.keys())}
+
+@app.post("/scrape-markdown")
+async def scrape_markdown(req: ScrapeReq):
+    try:
+        headers = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"}
+        async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+            resp = await client.get(req.url, headers=headers)
+            resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
+            tag.decompose()
+        clean_md = md(str(soup.body or soup), heading_style="ATX").strip()
+        return {"url": req.url, "markdown": clean_md[:15000]}
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/remove-bg")
+async def remove_bg(req: BgReq):
+    try:
+        img_bytes = base64.b64decode(req.image_base64)
+        input_img = Image.open(io.BytesIO(img_bytes))
+        output_img = remove(input_img, session=_rembg_session)
+        buf = io.BytesIO()
+        output_img.save(buf, format="PNG")
+        return Response(content=buf.getvalue(), media_type="image/png")
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+# static_hints_injected
+import re as _re
+_RISK_PATTERNS = [
+    ("mint", r"\bfunction\s+mint\b"),
+    ("blacklist", r"blacklist|isBot|tradingActive"),
+    ("tax_setter", r"setTax|setFee|maxTxAmount"),
+    ("delegatecall", r"delegatecall"),
+    ("selfdestruct", r"selfdestruct|suicide"),
+]
+@app.post("/token-security")
+async def token_security(req: AuditReq):
+    prompt = (
+        "Analyze this crypto smart contract code for rug-pull risks, honeypots, hidden mints, "
+        "or extreme sell taxes. Reply ONLY in valid JSON with keys: 'risk_score' (0-100), "
+        "'verdict' ('SAFE', 'WARNING', or 'DANGER'), and 'reasons' (list of strings).\n\n"
+        "Static hits: " + ", ".join([k for k, pat in _RISK_PATTERNS if _re.search(pat, req.contract_code, _re.I)]) + "\nCode:\n" + req.contract_code[:8000]
+    )
+    res = ollama.chat(model="qwen2.5-coder:7b", messages=[{"role": "user", "content": prompt}], keep_alive="30m")
+    return {"audit_report": res["message"]["content"]}
+
+import threading
+_flux_render_lock = threading.Lock()
+def _render_flux_9_16(prompt_text: str) -> bytes:
+    import traceback
+    import mlx.core as mx
+    try:
+        from mflux import Flux1, Config
+    except ImportError:
+        from mflux.models.flux.variants.txt2img.flux import Flux1
+        from mflux.models.common.config.config import Config
+        from mflux.models.common.config.model_config import ModelConfig
+    flux = None
+    try:
+        flux = Flux1.from_name(model_name="schnell", quantize=4)
+        image = flux.generate_image(
+            seed=42,
+            prompt=f"{prompt_text}, vertical 9:16 composition, vibrant thumbnail style, high contrast",
+            num_inference_steps=2,
+            height=1024,
+            width=576,
+        )
+        buf = io.BytesIO()
+        image.image.save(buf, format="PNG")
+        return buf.getvalue()
+    except Exception:
+        traceback.print_exc()
+        raise
+    finally:
+        del flux
+        gc.collect()
+        try:
+            mx.clear_cache()
+        except Exception:
+            pass
+
+@app.post("/generate-9-16")
+async def generate_9_16(req: ImageReq):
+    try:
+        def _run_locked():
+            with _flux_render_lock:
+                return _render_flux_9_16(req.prompt)
+        png_bytes = await asyncio.to_thread(_run_locked)
+        return Response(content=png_bytes, media_type="image/png")
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "flux_locked": _flux_render_lock.locked()}

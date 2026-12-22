@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIXI SERVER — 24/7 Autonomous Micro-Services</title>
+  <style>
+    :root {
+      --bg-deep: #060d1f;
+      --bg-navy: #0b1936;
+      --bg-card: rgba(14, 30, 62, 0.78);
+      --border-soft: rgba(125, 185, 255, 0.22);
+      --text-main: #eef5ff;
+      --text-muted: #9bb4d8;
+      --accent-gold: #f5c451;
+      --accent-cyan: #38e8ff;
+      --accent-emerald: #2ee59d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(56, 232, 255, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 24%, rgba(245, 196, 81, 0.12), transparent 36%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-navy) 55%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .speed-bg {
+      position: fixed; inset: 0; pointer-events: none; opacity: 0.35;
+      background-image: repeating-linear-gradient(90deg, transparent 0px, transparent 110px, rgba(56, 232, 255, 0.08) 111px, transparent 112px);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), transparent 95%);
+    }
+    .wrap { position: relative; max-width: 1120px; margin: 0 auto; padding: 28px 20px 72px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 34px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent-gold); }
+    .status-247 {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
+      background: rgba(46, 229, 157, 0.12); border: 1px solid rgba(46, 229, 157, 0.45);
+      box-shadow: 0 0 24px rgba(46, 229, 157, 0.18); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.06em; color: #b8ffe4;
+    }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-emerald); animation: pulseRing 1.8s infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(46, 229, 157, 0.75); }
+      70% { box-shadow: 0 0 0 11px rgba(46, 229, 157, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 229, 157, 0); }
+    }
+    .hero {
+      text-align: center; padding: 26px 20px 34px; border-radius: 24px;
+      background: linear-gradient(160deg, rgba(16, 37, 79, 0.86), rgba(7, 16, 36, 0.92));
+      border: 1px solid var(--border-soft); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45); margin-bottom: 36px;
+    }
+    .slogan {
+      display: inline-block; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent-gold); background: rgba(245, 196, 81, 0.12); border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.9rem); line-height: 1.15; margin-bottom: 12px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent-cyan) 55%, var(--accent-gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 680px; margin: 0 auto 22px; color: var(--text-muted); line-height: 1.6; }
+    .hero-server-svg { width: min(560px, 100%); height: auto; margin: 0 auto; display: block; filter: drop-shadow(0 0 26px rgba(56, 232, 255, 0.22)); }
+    .streak { stroke-dasharray: 90 260; animation: speedFlow 1.6s linear infinite; }
+    .streak-fast { stroke-dasharray: 55 180; animation: speedFlow 1.05s linear infinite; }
+    @keyframes speedFlow { to { stroke-dashoffset: -350; } }
+    .section-title { font-size: 1.35rem; margin-bottom: 14px; color: var(--accent-gold); letter-spacing: 0.02em; }
+    .hub-card { border-radius: 24px; background: var(--bg-card); border: 1px solid var(--border-soft); padding: 22px; margin-bottom: 36px; }
+    .hub-svg { width: 100%; max-width: 920px; height: auto; display: block; margin: 0 auto; }
+    .volt-line { stroke-dasharray: 10 10; animation: voltFlow 1.2s linear infinite; }
+    @keyframes voltFlow { to { stroke-dashoffset: -40; } }
+    .bubble-node { cursor: pointer; transition: transform 0.2s ease; }
+    .bubble-node:hover { filter: drop-shadow(0 0 14px rgba(56, 232, 255, 0.65)); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .tool-box { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: 18px; padding: 18px; }
+    .tool-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .tool-route { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; color: var(--accent-cyan); font-weight: 700; }
+    .tool-price { font-size: 0.8rem; padding: 3px 9px; border-radius: 999px; background: rgba(245, 196, 81, 0.16); color: var(--accent-gold); font-weight: 700; }
+    .tool-box p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; }
+    .info-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .refund-banner {
+      border-radius: 20px; padding: 22px;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.14), rgba(14, 30, 62, 0.92));
+      border: 1px solid rgba(245, 196, 81, 0.45);
+    }
+    .refund-banner h3 { color: var(--accent-gold); margin-bottom: 10px; font-size: 1.15rem; }
+    .meta-box { border-radius: 20px; padding: 22px; background: var(--bg-card); border: 1px solid var(--border-soft); }
+    .meta-box h3 { color: var(--accent-cyan); margin-bottom: 10px; font-size: 1.15rem; }
+    .meta-box ul { padding-left: 18px; color: var(--text-muted); line-height: 1.65; font-size: 0.94rem; }
+  </style>
+
+    <style id="vixi-pro-polish">
+      .wrap { padding: 34px 22px 84px; }
+      header { padding-bottom: 14px; border-bottom: 1px solid rgba(125, 185, 255, 0.14); }
+      .hero { backdrop-filter: blur(10px); border-color: rgba(125, 185, 255, 0.28); }
+      .hub-card, .tool-box, .meta-box { backdrop-filter: blur(8px); }
+      .tool-box { transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+      .tool-box:hover { border-color: rgba(245, 196, 81, 0.65); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.28); }
+      .tool-box.is-active { border-color: var(--accent-cyan); box-shadow: 0 0 0 1px rgba(56, 232, 255, 0.45), 0 14px 32px rgba(0,0,0,.35); }
+      .volt-line { filter: drop-shadow(0 0 5px rgba(56, 232, 255, 0.45)); }
+      .refund-banner { box-shadow: inset 0 1px 0 rgba(245, 196, 81, 0.25); }
+    </style>
+
+
+    <style id="vixi-hub-heading-style">
+      .hub-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(125, 185, 255, 0.16);
+      }
+      .hub-title-wrap {
+        position: relative;
+      }
+      .hub-kicker {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        background: rgba(56, 232, 255, 0.1);
+        border: 1px solid rgba(56, 232, 255, 0.32);
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+      .hub-heading {
+        position: relative;
+        font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        background: linear-gradient(90deg, #fff6d6 0%, var(--accent-gold) 45%, var(--accent-cyan) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        padding-bottom: 6px;
+      }
+      .hub-heading::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent-gold), var(--accent-cyan), transparent);
+        box-shadow: 0 0 12px rgba(56, 232, 255, 0.55);
+      }
+      .hub-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #b8ffe4;
+        background: rgba(46, 229, 157, 0.1);
+        border: 1px solid rgba(46, 229, 157, 0.35);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+      .hub-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 8px var(--accent-emerald);
+      }
+    </style>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1936%27/%3E%3Cpath d=%27M36 10L18 36h13l-3 18 18-26H33z%27 fill=%27%23f5c451%27/%3E%3C/svg%3E" />
+
+    <style id="vixi-brand-catalog-polish">
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-bolt {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(56, 232, 255, 0.14));
+        border: 1px solid rgba(245, 196, 81, 0.45);
+        box-shadow: 0 0 14px rgba(245, 196, 81, 0.22);
+      }
+      .brand-name {
+        font-size: 1.02rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: var(--accent-gold);
+      }
+      .x402-pill {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent-cyan);
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, rgba(56, 232, 255, 0.16), rgba(245, 196, 81, 0.12));
+        border: 1px solid rgba(56, 232, 255, 0.42);
+        box-shadow: 0 0 12px rgba(56, 232, 255, 0.18);
+      }
+      .catalog-header {
+        text-align: center;
+        margin: 8px 0 22px;
+      }
+      .catalog-kicker {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        color: var(--accent-cyan);
+        background: rgba(56, 232, 255, 0.09);
+        border: 1px solid rgba(56, 232, 255, 0.28);
+        padding: 4px 12px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+      .catalog-heading {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        background: linear-gradient(90deg, var(--accent-cyan) 0%, #fff7dc 50%, var(--accent-gold) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .catalog-heading::before,
+      .catalog-heading::after {
+        content: "";
+        width: clamp(34px, 7vw, 88px);
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-gold));
+        opacity: 0.85;
+      }
+      .catalog-heading::after {
+        background: linear-gradient(270deg, transparent, var(--accent-gold), var(--accent-cyan));
+      }
+    </style>
+
+</head>
+<body>
+  <div class="speed-bg"></div>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="brand-bolt">⚡</span><span class="brand-name">VIXI SERVER</span><span class="x402-pill">x402</span></div>
+      <div class="status-247"><span class="pulse-dot"></span><span>24/7 ONLINE • ZERO SLEEP</span></div>
+    </header>
+    <section class="hero">
+      <div class="slogan">Bayar Sekali Pakai • Kecepatan Tanpa Jeda</div>
+      <h1>Server Mikro AI yang Ngebut, Terukur, &amp; Selalu Siaga</h1>
+      <p>Ditenagai arsitektur <strong>x402</strong> untuk agen otonom dan <em>workflow</em> kreatif—tanpa langganan bulanan dan langsung dieksekusi di node lokal berkecepatan tinggi.</p>
+      <svg class="hero-server-svg" viewBox="0 0 640 190" role="img" aria-label="Ilustrasi server berkecepatan tinggi">
+        <defs>
+          <linearGradient id="srvGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3a73" /><stop offset="100%" stop-color="#0b1630" /></linearGradient>
+          <linearGradient id="goldBar" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38e8ff" /><stop offset="100%" stop-color="#f5c451" /></linearGradient>
+        </defs>
+        <line x1="10" y1="42" x2="210" y2="42" stroke="#38e8ff" stroke-width="2.5" class="streak-fast" />
+        <line x1="30" y1="95" x2="215" y2="95" stroke="#f5c451" stroke-width="3" class="streak" />
+        <line x1="5" y1="148" x2="205" y2="148" stroke="#38e8ff" stroke-width="2" class="streak-fast" />
+        <line x1="430" y1="42" x2="630" y2="42" stroke="#f5c451" stroke-width="2.5" class="streak" />
+        <line x1="425" y1="95" x2="615" y2="95" stroke="#38e8ff" stroke-width="3" class="streak-fast" />
+        <line x1="435" y1="148" x2="635" y2="148" stroke="#f5c451" stroke-width="2" class="streak" />
+        <rect x="215" y="24" width="210" height="142" rx="18" fill="url(#srvGrad)" stroke="#38e8ff" stroke-width="2" />
+        <rect x="234" y="44" width="172" height="26" rx="7" fill="#081226" stroke="rgba(245,196,81,0.5)" />
+        <rect x="234" y="82" width="172" height="26" rx="7" fill="#081226" stroke="rgba(56,232,255,0.5)" />
+        <rect x="234" y="120" width="172" height="26" rx="7" fill="#081226" stroke="rgba(46,229,157,0.5)" />
+        <circle cx="252" cy="57" r="5" fill="#2ee59d" /><circle cx="252" cy="95" r="5" fill="#38e8ff" /><circle cx="252" cy="133" r="5" fill="#f5c451" />
+        <rect x="270" y="53" width="116" height="8" rx="4" fill="url(#goldBar)" />
+        <rect x="270" y="91" width="94" height="8" rx="4" fill="#38e8ff" opacity="0.8" />
+        <rect x="270" y="129" width="124" height="8" rx="4" fill="#f5c451" opacity="0.85" />
+      </svg>
+    </section>
+    <section class="hub-card">
+      <div class="hub-header">
+          <div class="hub-title-wrap">
+            <span class="hub-kicker">⚡ NODE GRID · 7 MODULES</span>
+            <h2 class="hub-heading">Topologi Gelembung 7 Tools &amp; Jalur Daya</h2>
+          </div>
+          <div class="hub-badge"><span class="hub-dot"></span>7 BUS ACTIVE</div>
+        </div>
+      <svg class="hub-svg" viewBox="0 0 920 420" role="img" aria-label="Server di tengah terhubung kabel listrik ke 7 gelembung tools">
+        <g fill="none" stroke="#38e8ff" stroke-width="2.5" class="volt-line">
+          <path d="M460,210 L170,86" /><path d="M460,210 L460,64" /><path d="M460,210 L750,86" />
+          <path d="M460,210 L130,248" /><path d="M460,210 L790,248" />
+          <path d="M460,210 L290,356" /><path d="M460,210 L630,356" />
+        </g>
+        <g transform="translate(412, 162)">
+          <rect width="96" height="96" rx="20" fill="#0d2147" stroke="#f5c451" stroke-width="2.5" />
+          <rect x="16" y="20" width="64" height="16" rx="4" fill="#173873" /><rect x="16" y="42" width="64" height="16" rx="4" fill="#173873" /><rect x="16" y="64" width="64" height="16" rx="4" fill="#173873" />
+          <circle cx="26" cy="28" r="3.5" fill="#2ee59d" /><circle cx="26" cy="50" r="3.5" fill="#38e8ff" /><circle cx="26" cy="72" r="3.5" fill="#f5c451" />
+        </g>
+        <g class="bubble-node" transform="translate(170, 86)"><circle r="46" fill="#0f2754" stroke="#38e8ff" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#f5c451" font-size="18">✂️</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">crop-pack</text></g>
+        <g class="bubble-node" transform="translate(460, 64)"><circle r="46" fill="#0f2754" stroke="#f5c451" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#38e8ff" font-size="18">📣</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">social-pack</text></g>
+        <g class="bubble-node" transform="translate(750, 86)"><circle r="46" fill="#0f2754" stroke="#38e8ff" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#2ee59d" font-size="18">🔎</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">ocr-extract</text></g>
+        <g class="bubble-node" transform="translate(130, 248)"><circle r="46" fill="#0f2754" stroke="#2ee59d" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#38e8ff" font-size="18">📄</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">scrape-md</text></g>
+        <g class="bubble-node" transform="translate(790, 248)"><circle r="46" fill="#0f2754" stroke="#f5c451" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#38e8ff" font-size="18">🪄</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">remove-bg</text></g>
+        <g class="bubble-node" transform="translate(290, 356)"><circle r="46" fill="#0f2754" stroke="#38e8ff" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#f5c451" font-size="18">🛡️</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">token-sec</text></g>
+        <g class="bubble-node" transform="translate(630, 356)"><circle r="46" fill="#0f2754" stroke="#2ee59d" stroke-width="2" /><text y="-6" text-anchor="middle" fill="#f5c451" font-size="18">🎬</text><text y="16" text-anchor="middle" fill="#eef5ff" font-size="10.5" font-weight="700">gen-9-16</text></g>
+      </svg>
+    </section>
+    <div class="catalog-header">
+          <span class="catalog-kicker">PAY-PER-CALL · ENDPOINT SUITE</span>
+          <h2 class="catalog-heading">Katalog 7 Tools Aktif</h2>
+        </div>
+    <section class="tools-grid">
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /media-crop-pack</span><span class="tool-price">$0.008</span></div><p>Paket <em>cropping</em> multi-rasio instan untuk feed, story, dan thumbnail.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /social-pack</span><span class="tool-price">$0.015</span></div><p>Hook, caption, tagar bersih, dan alt-text JSON dari topik, teks, atau URL.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /ocr-extract</span><span class="tool-price">Pay-per-use</span></div><p>Ekstraksi teks dan baris dari struk, slide, atau screenshot.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /scrape-markdown</span><span class="tool-price">$0.005</span></div><p>Konversi halaman web menjadi Markdown bersih lewat IP residensial.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /remove-bg</span><span class="tool-price">$0.005</span></div><p>Penghapus latar belakang AI dengan hasil PNG transparan.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /token-security</span><span class="tool-price">Pay-per-use</span></div><p>Pemindaian risiko statis dan keamanan kontrak/token.</p></article>
+      <article class="tool-box"><div class="tool-head"><span class="tool-route">POST /generate-9-16</span><span class="tool-price">Render AI</span></div><p>Visual vertikal 9:16 untuk Reels, Shorts, dan TikTok.</p></article>
+    </section>
+    <section class="info-split">
+      <div class="refund-banner">
+        <h3>🛡️ Garansi Biaya Gagal — Zero Burn Policy</h3>
+        <p style="line-height:1.6;margin-bottom:10px;"><strong>“Salah server bukan salah dompetmu.”</strong> Charge yang berujung HTTP 500 masuk antrean <code>pending_review</code> untuk rekonsiliasi &amp; refund.</p>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Jejak <code>request_id</code> dan <code>payment-signature</code> tersimpan transparan.</p>
+      </div>
+      <div class="meta-box">
+        <h3>⚙️ Keterangan Operasional</h3>
+        <ul>
+          <li><strong>Protokol x402:</strong> Respon <code>402 Payment Required</code> membawa detail tagihan.</li>
+          <li><strong>Timeout Realistis:</strong> Gunakan read timeout ≥ 120–180s untuk <code>/generate-9-16</code>.</li>
+          <li><strong>Mode Mesin:</strong> Akses <code>/?format=json</code> untuk skema endpoint.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script id="vixi-hub-sync">
+    (() => {
+      const bubbles = document.querySelectorAll(".bubble-node");
+      const cards = document.querySelectorAll(".tool-box");
+      if (!bubbles.length || !cards.length) return;
+      bubbles.forEach((b, idx) => {
+        b.style.cursor = "pointer";
+        b.addEventListener("click", () => {
+          cards.forEach((c) => c.classList.remove("is-active"));
+          const target = cards[idx];
+          if (target) {
+            target.classList.add("is-active");
+            target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
