@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ToolsAgenticAI — 20 x402 Micro-Services</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(212, 175, 55, 0.08), transparent 60%),
+        radial-gradient(700px 380px at 10% 0%, rgba(30, 64, 175, 0.16), transparent 60%),
+        #070b14;
+      color: #e5e7eb;
+    }
+    .hairline { border-color: rgba(148, 163, 184, 0.14); }
+    .surface { background: rgba(13, 20, 36, 0.88); }
+    .gold-badge {
+      border-color: rgba(212, 175, 55, 0.36);
+      color: #e7c664;
+      background: rgba(212, 175, 55, 0.09);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#e7c664]/20 selection:text-[#e7c664]">
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#070b14]/85 border-b hairline">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg gold-badge border flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 2.5 4.5 6v6.2c0 4.7 3.2 8.9 7.5 9.8 4.3-.9 7.5-5.1 7.5-9.8V6L12 2.5Z"/>
+            <path d="m9.2 12 1.9 1.9 3.8-3.8"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-sm font-semibold tracking-tight text-white">ToolsAgenticAI</div>
+          <div class="text-[11px] text-slate-400 truncate">x402 Exact · Base (eip155:8453)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 text-xs">
+        <button id="healthBtn" class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 hover:bg-emerald-500/15 transition">
+          ● Health: checking
+        </button>
+        <span class="hidden md:inline-flex px-2.5 py-1 rounded-full border hairline text-slate-300 font-mono">
+          20 Endpoints
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b hairline">
+      <div class="max-w-2xl">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#e7c664] font-medium">Agentic API Infrastructure</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
+          Twenty deterministic tools behind native 402 paywalls.
+        </h1>
+        <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+          Katalog produksi untuk scraping, media, audit token, copywriting, dan utilitas developer—ikon vektor seragam, harga transparan, siap integrasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 shrink-0 text-left">
+        <div class="surface border hairline rounded-xl px-3.5 py-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Catalog</div>
+          <div class="mt-0.5 text-base font-semibold text-white font-mono">20</div>
+        </div>
+        <div class="surface border hairline rounded-xl px-3.5 py-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Min Price</div>
+          <div class="mt-0.5 text-base font-semibold text-[#e7c664] font-mono">$0.005</div>
+        </div>
+        <div class="surface border hairline rounded-xl px-3.5 py-2.5">
+          <div class="text-[10px] uppercase tracking-wider text-slate-400">Protocol</div>
+          <div class="mt-0.5 text-base font-semibold text-white font-mono">x402</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-6 flex flex-col gap-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="categoryBar"></div>
+        <div class="flex items-center gap-3">
+          <input id="searchInput" type="search" placeholder="Cari tool, /path, atau harga..."
+            class="w-full md:w-72 rounded-lg surface border hairline px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#e7c664]/60" />
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-400">
+        <span id="resultCount">Menampilkan 20 dari 20 tools</span>
+        <span class="font-mono text-slate-500">POST · JSON · payment-required</span>
+      </div>
+    </section>
+
+    <section id="toolsGrid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
+  </main>
+
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xl rounded-2xl surface border hairline overflow-hidden">
+      <div class="px-5 py-4 border-b hairline flex items-center justify-between">
+        <div>
+          <div id="modalTitle" class="text-sm font-semibold text-white"></div>
+          <div id="modalPath" class="text-xs font-mono text-[#e7c664]"></div>
+        </div>
+        <button id="closeModal" class="text-slate-400 hover:text-white text-sm px-2 py-1">ESC</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="modalDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400">cURL Request</span>
+            <button id="copyCurl" class="text-xs text-[#e7c664] hover:underline font-mono">Copy cURL</button>
+          </div>
+          <pre id="modalCurl" class="text-xs font-mono bg-[#060911] border hairline rounded-xl p-3.5 overflow-x-auto text-slate-200"></pre>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+          <span id="modalMeta"></span>
+          <div class="flex items-center gap-2">
+            <button id="copyProbe" class="hidden px-2.5 py-1.5 rounded-lg border hairline text-slate-300 hover:text-white font-mono transition">
+              Copy Result
+            </button>
+            <button id="probe402" class="px-3 py-1.5 rounded-lg gold-badge border font-medium hover:brightness-110 transition">
+              Probe 402 Header
+            </button>
+          </div>
+        </div>
+        <pre id="probeOutput" class="hidden text-[11px] font-mono bg-[#060911] border hairline rounded-xl p-3 max-h-44 overflow-auto text-emerald-300"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+      layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+      shield: '<path d="M12 3 5 6v6c0 4.5 3 8.4 7 9.5 4-1.1 7-5 7-9.5V6l-7-3Z"/><path d="m9.5 12 1.7 1.7 3.3-3.5"/>',
+      film: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M7 3v18M17 3v18M3 12h18"/>',
+      scan: '<path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="M7 12h10"/>',
+      share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>',
+      crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
+      spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/>',
+      align: '<path d="M4 6h16M4 11h12M4 16h14M4 21h9"/>',
+      wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.6 6.6a2 2 0 1 1-2.8-2.8l6.6-6.6a6 6 0 0 1 7.9-7.9l-3.1 3.1Z"/>',
+      tag: '<path d="M20.59 13.41 11 3.82a2 2 0 0 0-1.41-.58H4v5.59a2 2 0 0 0 .58 1.41l9.59 9.59a2 2 0 0 0 2.83 0l3.59-3.59a2 2 0 0 0 0-2.83Z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+      list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.5M3.5 12h.5M3.5 18h.5"/>',
+      sliders: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>',
+      globe2: '<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/>',
+      cube: '<path d="m12 2 9 5v10l-9 5-9-5V7l9-5Z"/><path d="m12 22V12M21 7l-9 5-9-5"/>',
+      wave: '<path d="M2 12h3l2-6 4 12 3-9 2 5h6"/>',
+      code: '<path d="m8 9-3 3 3 3M16 9l3 3-3 3M13.5 6.5l-3 11"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+      table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 4v16"/>'
+    };
+
+    const TOOLS = [
+      { path: "/scrape-markdown", name: "Scrape Markdown", cat: "Data & Media", price: "$0.005", icon: "globe", desc: "Ekstraksi halaman web menjadi Markdown bersih untuk agen." },
+      { path: "/remove-bg", name: "Remove BG", cat: "Data & Media", price: "$0.005", icon: "layers", desc: "Segmentasi dan penghapusan latar belakang gambar otomatis." },
+      { path: "/token-security", name: "Token Security", cat: "Security", price: "$0.02", icon: "shield", desc: "Audit risiko kontrak, likuiditas, dan izin token." },
+      { path: "/generate-9-16", name: "Generate 9:16", cat: "Data & Media", price: "$0.06", icon: "film", desc: "Generasi visual vertikal resolusi konten pendek." },
+      { path: "/ocr-extract", name: "OCR Extract", cat: "Data & Media", price: "$0.01", icon: "scan", desc: "Ekstraksi teks terstruktur dari gambar dan dokumen." },
+      { path: "/social-pack", name: "Social Pack", cat: "Content & AI", price: "$0.015", icon: "share", desc: "Paket salinan, sudut pandang, dan aset kampanye sosial." },
+      { path: "/media-crop-pack", name: "Media Crop Pack", cat: "Data & Media", price: "$0.008", icon: "crop", desc: "Multi-rasio cropping & framing untuk kanal distribusi." },
+      { path: "/hook-generator", name: "Hook Generator", cat: "Content & AI", price: "$0.005", icon: "spark", desc: "Variasi pembuka tajam untuk video, thread, dan iklan." },
+      { path: "/text-summarize", name: "Text Summarize", cat: "Content & AI", price: "$0.005", icon: "align", desc: "Ringkasan padat dengan poin kunci dan keputusan." },
+      { path: "/json-schema-repair", name: "JSON Schema Repair", cat: "Developer", price: "$0.005", icon: "wrench", desc: "Perbaikan JSON rusak agar patuh skema validasi." },
+      { path: "/seo-meta-pack", name: "SEO Meta Pack", cat: "Content & AI", price: "$0.005", icon: "tag", desc: "Title, meta description, dan struktur tag pencarian." },
+      { path: "/script-outline", name: "Script Outline", cat: "Content & AI", price: "$0.008", icon: "list", desc: "Kerangka naskah terstruktur per adegan atau segmen." },
+      { path: "/prompt-optimizer", name: "Prompt Optimizer", cat: "Content & AI", price: "$0.005", icon: "sliders", desc: "Penyempurnaan instruksi agar output lebih konsisten." },
+      { path: "/caption-translator", name: "Caption Translator", cat: "Content & AI", price: "$0.005", icon: "globe2", desc: "Terjemahan nuansa bahasa yang tetap natural." },
+      { path: "/scene-prompt-3d", name: "Scene Prompt 3D", cat: "Creative 3D", price: "$0.008", icon: "cube", desc: "Spesifikasi pencahayaan, kamera, dan material 3D." },
+      { path: "/sfx-brief", name: "SFX Brief", cat: "Creative 3D", price: "$0.005", icon: "wave", desc: "Brief efek suara dan atmosfer audio untuk produksi." },
+      { path: "/regex-extract", name: "Regex Extract", cat: "Developer", price: "$0.005", icon: "code", desc: "Pola ekspresi reguler & ekstraksi entitas terformat." },
+      { path: "/cron-explain", name: "Cron Explain", cat: "Developer", price: "$0.005", icon: "clock", desc: "Penjelasan jadwal cron dalam bahasa yang mudah dibaca." },
+      { path: "/sql-formatter", name: "SQL Formatter", cat: "Developer", price: "$0.005", icon: "db", desc: "Format dan rapikan kueri SQL agar mudah diaudit." },
+      { path: "/markdown-table", name: "Markdown Table", cat: "Developer", price: "$0.005", icon: "table", desc: "Konversi data mentah menjadi tabel Markdown rapi." }
+    ];
+
+    const CATS = ["All", "Security", "Data & Media", "Content & AI", "Creative 3D", "Developer"];
+    let activeCat = "All", searchTerm = "", selectedTool = null;
+
+    const grid = document.getElementById("toolsGrid");
+    const catBar = document.getElementById("categoryBar");
+    const countEl = document.getElementById("resultCount");
+    const modal = document.getElementById("modal");
+
+    function renderCats() {
+      catBar.innerHTML = CATS.map(c => `
+        <button data-cat="${c}" class="px-3 py-1.5 rounded-lg text-xs border transition ${
+          c === activeCat ? "gold-badge font-medium" : "surface hairline text-slate-400 hover:text-white"
+        }">${c}</button>
+      `).join("");
+      catBar.querySelectorAll("button").forEach(b => b.onclick = () => {
+        activeCat = b.dataset.cat;
+        renderCats();
+        renderGrid();
+      });
+    }
+
+    function renderGrid() {
+      const q = searchTerm.trim().toLowerCase();
+      const list = TOOLS.filter(t =>
+        (activeCat === "All" || t.cat === activeCat) &&
+        (!q || t.name.toLowerCase().includes(q) || t.path.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.price.includes(q))
+      );
+      countEl.textContent = `Menampilkan ${list.length} dari ${TOOLS.length} tools`;
+      grid.innerHTML = list.map(t => `
+        <article data-path="${t.path}" class="tool-card cursor-pointer group surface border hairline hover:border-[#e7c664]/45 rounded-xl p-4 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <div class="w-9 h-9 rounded-lg bg-[#121c31] border hairline flex items-center justify-center text-slate-200 group-hover:text-[#e7c664] transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  ${ICONS[t.icon] || ICONS.code}
+                </svg>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded border gold-badge">${t.price}</span>
+            </div>
+            <h2 class="mt-3.5 text-sm font-medium text-white group-hover:text-[#e7c664] transition">${t.name}</h2>
+            <div class="mt-0.5 text-[11px] font-mono text-slate-400">${t.path}</div>
+            <p class="mt-2 text-xs text-slate-400 leading-relaxed">${t.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t hairline flex items-center justify-between text-[11px]">
+            <span class="text-slate-500">${t.cat}</span>
+            <span class="font-mono text-slate-300 group-hover:text-white">cURL / 402 →</span>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".tool-card").forEach(card => {
+        card.onclick = () => openModal(TOOLS.find(x => x.path === card.dataset.path));
+      });
+    }
+
+    function buildCurl(t) {
+      return `curl -i -X POST https://toolsagenticai.my.id${t.path} \\\n  -H "Content-Type: application/json" \\\n  -d '{"input":"example"}'`;
+    }
+
+    function openModal(t) {
+      selectedTool = t;
+      document.getElementById("modalTitle").textContent = t.name;
+      document.getElementById("modalPath").textContent = `POST ${t.path}`;
+      document.getElementById("modalDesc").textContent = t.desc;
+      document.getElementById("modalMeta").textContent = `Category: ${t.cat} · Price: ${t.price} USDC`;
+      document.getElementById("modalCurl").textContent = buildCurl(t);
+      const probeOut = document.getElementById("probeOutput");
+      probeOut.classList.add("hidden");
+      probeOut.textContent = "";
+      document.getElementById("copyProbe").classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("closeModal").onclick = closeModal;
+    modal.onclick = e => { if (e.target === modal) closeModal(); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("copyProbe").onclick = async () => {
+      const text = document.getElementById("probeOutput").textContent;
+      if (!text) return;
+      await navigator.clipboard?.writeText(text);
+      const btn = document.getElementById("copyProbe");
+      const prev = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = prev; }, 1200);
+    };
+
+    document.getElementById("copyCurl").onclick = () => {
+      if (!selectedTool) return;
+      navigator.clipboard?.writeText(buildCurl(selectedTool));
+    };
+
+    document.getElementById("probe402").onclick = async () => {
+      if (!selectedTool) return;
+      const out = document.getElementById("probeOutput");
+      out.classList.remove("hidden");
+      out.textContent = "Probing...";
+      try {
+        const res = await fetch(selectedTool.path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({})
+        });
+        const hdr = res.headers.get("payment-required") || "(none)";
+        let decoded = "";
+        if (hdr !== "(none)") {
+          try {
+            const norm = hdr.replace(/-/g, "+").replace(/_/g, "/");
+            const pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
+            decoded = JSON.stringify(JSON.parse(atob(pad)), null, 2);
+          } catch {
+            decoded = "";
+          }
+        }
+        out.textContent = decoded
+          ? `HTTP ${res.status}\npayment-required (decoded):\n${decoded}`
+          : `HTTP ${res.status}\npayment-required: ${hdr}`;
+        document.getElementById("copyProbe").classList.remove("hidden");
+      } catch (err) {
+        out.textContent = `Error: ${err.message}`;
+      }
+    };
+
+    async function checkHealth() {
+      const btn = document.getElementById("healthBtn");
+      try {
+        const res = await fetch("/health");
+        const data = await res.json();
+        btn.textContent = res.ok && data.status === "ok" ? "● Health: 200 OK" : "● Health: degraded";
+      } catch {
+        btn.textContent = "● Health: offline";
+      }
+    }
+
+    document.getElementById("healthBtn").onclick = checkHealth;
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderGrid();
+    });
+
+    renderCats();
+    renderGrid();
+    checkHealth();
+  </script>
+<div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pb-10">
+<!-- MCP_STDIO_SECTION -->
+<section id="mcp-stdio" class="mt-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-6 text-slate-200">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-semibold text-white">MCP STDIO Integration</h2>
+      <p class="mt-1 text-sm text-slate-400">
+        Gunakan <code class="text-slate-200">list_x402_tools</code> dan <code class="text-slate-200">invoke_x402_tool</code>
+        untuk 20 endpoint (17 JSON, 3 multipart: <code class="text-slate-200">ocr-extract</code>,
+        <code class="text-slate-200">media-crop-pack</code>, <code class="text-slate-200">remove-bg</code>).
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="rounded-full border border-slate-700 bg-slate-950/80 px-3 py-1 text-xs font-mono text-slate-300">
+        Base · eip155:8453
+      </span>
+      <button
+        type="button"
+        id="copy-x402-url-btn"
+        onclick="copyX402Url()"
+        class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-mono text-slate-200 hover:border-slate-500 hover:bg-slate-900 transition"
+      >
+        Copy URL
+      </button>
+      <button
+        type="button"
+        id="copy-mcp-json-btn"
+        onclick="copyMcpConfig()"
+        class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-mono text-slate-200 hover:border-slate-500 hover:bg-slate-900 transition"
+      >
+        Copy MCP JSON
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/90 px-4 py-2.5 text-xs font-mono">
+    <span class="text-slate-400">Endpoint Base:</span>
+    <code id="x402-base-url" class="text-slate-100 break-all">http://127.0.0.1:8000</code>
+  </div>
+
+  <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs text-slate-200"><code id="mcp-config-code">{
+  "mcpServers": {
+    "ai-x402": {
+      "command": "./venv/bin/python",
+      "args": ["mcp_server.py"]
+    }
+  }
+}</code></pre>
+
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+    <div class="flex flex-wrap gap-x-6 gap-y-1">
+      <span>Verified sample: <code class="text-slate-200">/sql-formatter</code> (200 OK · 4653.8 ms)</span>
+      <span>Heavy routes: <code class="text-slate-200">generate-9-16</code>, <code class="text-slate-200">scrape-markdown</code></span>
+    </div>
+    <span id="mcp-copy-status" class="text-emerald-400 font-mono"></span>
+  </div>
+</section>
+</div>
+<script>
+(function () {
+  const urlEl = document.getElementById("x402-base-url");
+  if (urlEl && window.location && window.location.origin) {
+    urlEl.textContent = window.location.origin;
+  }
+  function setStatus(msg) {
+    const el = document.getElementById("mcp-copy-status");
+    if (!el) return;
+    el.textContent = msg;
+    clearTimeout(window.__mcpCopyTimer);
+    window.__mcpCopyTimer = setTimeout(() => { el.textContent = ""; }, 1800);
+  }
+  window.copyX402Url = async function () {
+    const text = (urlEl && urlEl.textContent) || window.location.origin;
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied URL");
+    } catch (_) {
+      setStatus("Copy failed");
+    }
+  };
+  window.copyMcpConfig = async function () {
+    const codeEl = document.getElementById("mcp-config-code");
+    const text = codeEl ? codeEl.textContent : "";
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied MCP JSON");
+    } catch (_) {
+      setStatus("Copy failed");
+    }
+  };
+})();
+</script>
+
+</body>
+</html>

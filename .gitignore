@@ -1,0 +1,16 @@
+_test_outputs/
+.env
+.env.*
+*.key
+*secret*
+__pycache__/
+*.pyc
+venv/
+.env
+.env.*
+!.env.example
+logs/
+*.jsonl
+__pycache__/
+venv/
+static/index.html.bak.*
