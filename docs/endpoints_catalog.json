@@ -1,0 +1,202 @@
+[
+  {
+    "method": "POST",
+    "path": "/caption-translator",
+    "summary": "Caption Translator",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/cron-explain",
+    "summary": "Cron Explain",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/generate-9-16",
+    "summary": "Generate 9 16",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/hook-generator",
+    "summary": "Hook Generator",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/json-schema-repair",
+    "summary": "Json Schema Repair",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/markdown-table",
+    "summary": "Markdown Table",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/media-crop-pack",
+    "summary": "Media Crop Pack",
+    "content_types": [
+      "multipart/form-data"
+    ],
+    "multipart": true,
+    "recommended_timeout_s": 300
+  },
+  {
+    "method": "POST",
+    "path": "/ocr-extract",
+    "summary": "Ocr Extract",
+    "content_types": [
+      "multipart/form-data"
+    ],
+    "multipart": true,
+    "recommended_timeout_s": 300
+  },
+  {
+    "method": "POST",
+    "path": "/prompt-optimizer",
+    "summary": "Prompt Optimizer",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/regex-extract",
+    "summary": "Regex Extract",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/remove-bg",
+    "summary": "Remove Bg",
+    "content_types": [
+      "multipart/form-data"
+    ],
+    "multipart": true,
+    "recommended_timeout_s": 300
+  },
+  {
+    "method": "POST",
+    "path": "/scene-prompt-3d",
+    "summary": "Scene Prompt 3D",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/scrape-markdown",
+    "summary": "Scrape Markdown",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/script-outline",
+    "summary": "Script Outline",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/seo-meta-pack",
+    "summary": "Seo Meta Pack",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/sfx-brief",
+    "summary": "Sfx Brief",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/social-pack",
+    "summary": "Social Pack",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/sql-formatter",
+    "summary": "Sql Formatter",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/text-summarize",
+    "summary": "Text Summarize",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  },
+  {
+    "method": "POST",
+    "path": "/token-security",
+    "summary": "Token Security",
+    "content_types": [
+      "application/json"
+    ],
+    "multipart": false,
+    "recommended_timeout_s": 60
+  }
+]

@@ -34,7 +34,7 @@ from x402.http.types import RouteConfig
 from x402.mechanisms.evm.exact import ExactEvmServerScheme
 from x402.server import x402ResourceServer
 
-load_dotenv()
+load_dotenv(override=True)
 
 PAY_TO = os.getenv("PAY_TO")
 NETWORK = "eip155:8453"
