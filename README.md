@@ -1,5 +1,5 @@
 # ToolsAgenticAI (`ai-x402-server`)
-
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/toolsagenticai/ai-x402-server)
 20 x402 pay-per-call micro-services on **Base (`eip155:8453`, USDC)** with **MCP STDIO** support (`list_x402_tools` and `invoke_x402_tool`).
 
 - **Live Landing / Tunnel:** https://toolsagenticai.my.id
