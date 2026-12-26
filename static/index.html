@@ -51,13 +51,10 @@
           20 Endpoints
         </span>
       </div>
-    </div>
-    <div id="lang-switcher" class="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-medium text-slate-200" role="group" aria-label="Language selector">
-      <button type="button" data-lang="en" class="px-1.5 py-0.5 rounded hover:bg-white/10">EN</button>
-      <span class="text-white/30">|</span>
-      <button type="button" data-lang="id" class="px-1.5 py-0.5 rounded hover:bg-white/10">ID</button>
-    </div>
-  </header>
+    
+  <div id="lang-switcher" class="ml-auto inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs font-medium text-slate-200 shrink-0" role="group" aria-label="Language selector"><button type="button" data-lang="en" class="px-1.5 py-0.5 rounded hover:bg-white/10">EN</button><span class="text-white/30">|</span><button type="button" data-lang="id" class="px-1.5 py-0.5 rounded hover:bg-white/10">ID</button></div>
+</div>
+    </header>
 
   <main class="max-w-7xl mx-auto px-5 sm:px-8 py-10">
     <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b hairline">
@@ -342,7 +339,7 @@
     <div>
       <h2 class="text-lg font-semibold text-white">MCP STDIO Integration</h2>
       <p class="mt-1 text-sm text-slate-400">
-        Gunakan <code class="text-slate-200">list_x402_tools</code> dan <code class="text-slate-200">invoke_x402_tool</code>
+        <span id="mcp-stdio-lead">Gunakan <code class="text-slate-200">list_x402_tools</code> dan <code class="text-slate-200">invoke_x402_tool</code></span>
         untuk 20 endpoint (17 JSON, 3 multipart: <code class="text-slate-200">ocr-extract</code>,
         <code class="text-slate-200">media-crop-pack</code>, <code class="text-slate-200">remove-bg</code>).
       </p>
@@ -430,57 +427,170 @@
 
 <script id="toolsagenticai-i18n">
 (function () {
-  const I18N = {
+  const UI = {
     en: {
       title: "ToolsAgenticAI — 20 x402 Micro-Services",
       heroTitle: "20 x402 Micro-Services on Base",
-      heroSubtitle: "Pay-per-request AI & utility endpoints powered by MLX models and x402 v2."
+      heroSub: "Production catalog for scraping, media, token audits, copywriting, and developer utilities—uniform vector icons, transparent pricing, ready to integrate.",
+      searchPh: "Search tool, /path, or price...",
+      showing: (n, tot) => `Showing ${n} of ${tot} tools`,
+      mcpPrefix: "Use ",
+      mcpMid: " and ",
+      mcpSuffix: " for 20 endpoints (17 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg).",
+      tools: {
+        "/scrape-markdown": "Extract web pages into clean Markdown for agents.",
+        "/remove-bg": "Automatic image background segmentation and removal.",
+        "/token-security": "Audit contract risk, liquidity, and token permissions.",
+        "/generate-9-16": "Vertical visual generation for short-form content.",
+        "/ocr-extract": "Structured text extraction from images and documents.",
+        "/social-pack": "Copy bundles, angles, and social campaign assets.",
+        "/media-crop-pack": "Multi-ratio cropping & framing for distribution channels.",
+        "/hook-generator": "Sharp opening hooks for video, threads, and ads.",
+        "/text-summarize": "Concise summaries with key points and decisions.",
+        "/json-schema-repair": "Fix broken JSON to satisfy validation schemas.",
+        "/seo-meta-pack": "Title, meta description, and search tag structure.",
+        "/script-outline": "Structured script outlines per scene or segment.",
+        "/prompt-optimizer": "Instruction refinement for more consistent outputs.",
+        "/caption-translator": "Nuanced translations that stay natural.",
+        "/scene-prompt-3d": "Lighting, camera, and material specs for 3D.",
+        "/sfx-brief": "Sound effect and audio atmosphere briefs for production.",
+        "/regex-extract": "Regex patterns & structured entity extraction.",
+        "/cron-explain": "Human-readable explanations for cron schedules.",
+        "/sql-formatter": "Format and tidy SQL queries for easy auditing.",
+        "/markdown-table": "Convert raw data into clean Markdown tables."
+      }
     },
     id: {
       title: "ToolsAgenticAI — 20 Layanan Mikro x402",
       heroTitle: "20 Layanan Mikro x402 di Base",
-      heroSubtitle: "Endpoint AI & utilitas bayar per permintaan berbasis model MLX dan x402 v2."
+      heroSub: "Katalog produksi untuk scraping, media, audit token, copywriting, dan utilitas developer—ikon vektor seragam, harga transparan, siap integrasi.",
+      searchPh: "Cari tool, /path, atau harga...",
+      showing: (n, tot) => `Menampilkan ${n} dari ${tot} tools`,
+      mcpPrefix: "Gunakan ",
+      mcpMid: " dan ",
+      mcpSuffix: " untuk 20 endpoint (17 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg).",
+      tools: {
+        "/scrape-markdown": "Ekstraksi halaman web menjadi Markdown bersih untuk agen.",
+        "/remove-bg": "Segmentasi dan penghapusan latar belakang gambar otomatis.",
+        "/token-security": "Audit risiko kontrak, likuiditas, dan izin token.",
+        "/generate-9-16": "Generasi visual vertikal resolusi konten pendek.",
+        "/ocr-extract": "Ekstraksi teks terstruktur dari gambar dan dokumen.",
+        "/social-pack": "Paket salinan, sudut pandang, dan aset kampanye sosial.",
+        "/media-crop-pack": "Multi-rasio cropping & framing untuk kanal distribusi.",
+        "/hook-generator": "Variasi pembuka tajam untuk video, thread, dan iklan.",
+        "/text-summarize": "Ringkasan padat dengan poin kunci dan keputusan.",
+        "/json-schema-repair": "Perbaikan JSON rusak agar patuh skema validasi.",
+        "/seo-meta-pack": "Title, meta description, dan struktur tag pencarian.",
+        "/script-outline": "Kerangka naskah terstruktur per adegan atau segmen.",
+        "/prompt-optimizer": "Penyempurnaan instruksi agar output lebih konsisten.",
+        "/caption-translator": "Terjemahan nuansa bahasa yang tetap natural.",
+        "/scene-prompt-3d": "Spesifikasi pencahayaan, kamera, dan material 3D.",
+        "/sfx-brief": "Brief efek suara dan atmosfer audio untuk produksi.",
+        "/regex-extract": "Pola ekspresi reguler & ekstraksi entitas terformat.",
+        "/cron-explain": "Penjelasan jadwal cron dalam bahasa yang mudah dibaca.",
+        "/sql-formatter": "Format dan rapikan kueri SQL agar mudah diaudit.",
+        "/markdown-table": "Konversi data mentah menjadi tabel Markdown rapi."
+      }
     }
   };
 
-  function getInitialLang() {
-    const q = new URLSearchParams(window.location.search).get("lang");
+  function getLang() {
+    const q = new URLSearchParams(location.search).get("lang");
     if (q === "en" || q === "id") return q;
     try {
-      const saved = localStorage.getItem("toolsagenticai_lang");
-      if (saved === "en" || saved === "id") return saved;
+      const s = localStorage.getItem("toolsagenticai_lang");
+      if (s === "en" || s === "id") return s;
     } catch (_) {}
     return "en";
   }
 
-  function applyLang(lang) {
-    const dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
-    document.title = dict.title;
-    try { localStorage.setItem("toolsagenticai_lang", lang); } catch (_) {}
-
-    const h1 = document.querySelector("h1");
-    if (h1 && !h1.dataset.i18nLocked) {
-      h1.textContent = dict.heroTitle;
+  function applyMcpLead(dict) {
+    const lead = document.getElementById("mcp-stdio-lead") || document.querySelector("#mcp-stdio p");
+    if (!lead) return;
+    const targetHtml =
+      `${dict.mcpPrefix}<code class="text-slate-200">list_x402_tools</code>` +
+      `${dict.mcpMid}<code class="text-slate-200">invoke_x402_tool</code>${dict.mcpSuffix}`;
+    if (lead.innerHTML !== targetHtml) {
+      lead.innerHTML = targetHtml;
     }
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
-      const active = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("bg-white/20", active);
-      btn.classList.toggle("text-white", active);
+  }
+
+  function applyCardsAndModal(dict) {
+    const allEn = Object.values(UI.en.tools);
+    const allId = Object.values(UI.id.tools);
+    const pathRe = /(\/(?:scrape-markdown|remove-bg|token-security|generate-9-16|ocr-extract|social-pack|media-crop-pack|hook-generator|text-summarize|json-schema-repair|seo-meta-pack|script-outline|prompt-optimizer|caption-translator|scene-prompt-3d|sfx-brief|regex-extract|cron-explain|sql-formatter|markdown-table))\b/;
+
+    document.querySelectorAll("a, article, div, section").forEach((el) => {
+      if (el.id === "mcp-stdio" || (el.closest && el.closest("#mcp-stdio, pre, code"))) return;
+      const m = (el.textContent || "").match(pathRe);
+      if (!m) return;
+      const desc = dict.tools[m[1]];
+      if (!desc) return;
+      el.querySelectorAll("p").forEach((pEl) => {
+        if (pEl.children.length > 0) return;
+        const t = pEl.textContent.trim();
+        if ((allEn.includes(t) || allId.includes(t)) && pEl.textContent !== desc) {
+          pEl.textContent = desc;
+        }
+      });
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    const initial = getInitialLang();
-    applyLang(initial);
+  function applyAll(lang) {
+    const active = (lang === "id" || lang === "en") ? lang : "en";
+    const dict = UI[active];
+    document.documentElement.lang = active;
+    document.title = dict.title;
+    try { localStorage.setItem("toolsagenticai_lang", active); } catch (_) {}
+
+    const h1 = document.querySelector("h1");
+    if (h1) h1.textContent = dict.heroTitle;
+    const heroP = h1 && h1.nextElementSibling;
+    if (heroP && heroP.tagName === "P") heroP.textContent = dict.heroSub;
+
+    const search = document.getElementById("searchInput");
+    if (search) search.placeholder = dict.searchPh;
+
+    const countEl = document.getElementById("resultCount");
+    if (countEl) {
+      const m = (countEl.textContent || "").match(/(\d+)\D+(\d+)/);
+      if (m) countEl.textContent = dict.showing(m[1], m[2]);
+    }
+
+    applyMcpLead(dict);
+    applyCardsAndModal(dict);
+
     document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
-      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+      const on = btn.getAttribute("data-lang") === active;
+      btn.classList.toggle("bg-white/20", on);
+      btn.classList.toggle("text-white", on);
     });
-  });
+  }
+
+  function boot() {
+    const initial = getLang();
+    document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-lang");
+        applyAll(next);
+        setTimeout(() => applyAll(getLang()), 120);
+      });
+    });
+    applyAll(initial);
+    setTimeout(() => applyAll(getLang()), 200);
+
+    document.addEventListener("click", () => {
+      setTimeout(() => applyAll(getLang()), 60);
+    }, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
 })();
 </script>
 </body>
