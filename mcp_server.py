@@ -131,7 +131,7 @@ async def call_x402_tool(
 def _build_stdio_server() -> None:
     from mcp.server.mcpserver import MCPServer
 
-    mcp = MCPServer("ai-x402-server")
+    mcp = MCPServer("Toolsagenticai")
 
     @mcp.tool()
     def list_x402_tools() -> dict[str, Any]:

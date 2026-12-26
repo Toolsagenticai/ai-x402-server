@@ -11,7 +11,6 @@ import io
 import gc
 import base64
 import httpx
-import ollama
 from bs4 import BeautifulSoup
 from markdownify import markdownify as md
 from rembg import remove, new_session
@@ -253,7 +252,7 @@ async def failure_ledger_middleware(request: Request, call_next):
         })
         raise
 
-    if response.status_code >= 400 and response.status_code != 402:
+    if response.status_code >= 400 and response.status_code != 402 and not (response.status_code in (404, 405) and cost_usd == 0.0 and _payer_hint(request) is None):
         _append_failed_charge({
             "ts": datetime.now(timezone.utc).isoformat(),
             "request_id": req_id,
@@ -328,6 +327,36 @@ async def scrape_markdown(req: ScrapeReq):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Scrape failure: {type(e).__name__}: {e}")
 
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
+
+async def _read_upload_limited(file: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
+    import asyncio
+    chunks: list[bytes] = []
+    total = 0
+    while True:
+        chunk = await file.read(1024 * 1024)
+        if not chunk:
+            break
+        total += len(chunk)
+        if total > max_bytes:
+            raise HTTPException(status_code=413, detail=f"Upload exceeds {max_bytes} bytes")
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+def _decode_base64_limited(raw: str, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
+    import base64
+    cleaned = (raw or "").strip()
+    if cleaned.startswith("data:") and "," in cleaned:
+        cleaned = cleaned.split(",", 1)[1]
+    if not cleaned:
+        raise ValueError("Empty image_base64")
+    if (len(cleaned) * 3) // 4 > max_bytes + 8:
+        raise HTTPException(status_code=413, detail=f"Decoded payload exceeds {max_bytes} bytes")
+    data = base64.b64decode(cleaned, validate=True)
+    if len(data) > max_bytes:
+        raise HTTPException(status_code=413, detail=f"Decoded payload exceeds {max_bytes} bytes")
+    return data
+
 @app.post("/remove-bg")
 async def remove_bg(
     request: Request,
@@ -335,13 +364,13 @@ async def remove_bg(
 ):
     try:
         if file is not None:
-            img_bytes = await file.read()
+            img_bytes = await _read_upload_limited(file)
         else:
             payload = await request.json()
             raw = (payload.get("image_base64") or "").strip()
             if raw.startswith("data:") and "," in raw:
                 raw = raw.split(",", 1)[1]
-            img_bytes = base64.b64decode(raw, validate=True)
+            img_bytes = _decode_base64_limited(raw)
         input_img = Image.open(io.BytesIO(img_bytes))
         input_img.load()
         output_img = await asyncio.to_thread(remove, input_img, session=_rembg_session)
@@ -370,28 +399,84 @@ async def token_security(req: AuditReq):
         "'verdict' ('SAFE', 'WARNING', or 'DANGER'), and 'reasons' (list of strings).\n\n"
         "Static hits: " + ", ".join([k for k, pat in _RISK_PATTERNS if _re.search(pat, req.contract_code, _re.I)]) + "\nCode:\n" + req.contract_code[:8000]
     )
-    res = ollama.chat(model="qwen2.5-coder:7b", messages=[{"role": "user", "content": prompt}], keep_alive="30m")
-    return {"audit_report": res["message"]["content"]}
+    enable_thinking = should_enable_thinking("code_audit", prompt, require_json=True)
+    try:
+        from mlx_lm import generate as _mlx_generate, load as _mlx_load
+        global _QWEN3_MLX_BUNDLE
+        if "_QWEN3_MLX_BUNDLE" not in globals():
+            _QWEN3_MLX_BUNDLE = _mlx_load("mlx-community/Qwen3-8B-4bit")
+        _q_model, _q_tok = _QWEN3_MLX_BUNDLE
+        formatted_prompt = build_qwen_prompt(_q_tok, prompt, enable_thinking)
+        raw_out = _mlx_generate(_q_model, _q_tok, prompt=formatted_prompt, max_tokens=1024, verbose=False)
+        cleaned = strip_think_blocks(raw_out).strip()
+        return {"audit_report": cleaned}
+    except Exception as _qwen_err:
+        raise RuntimeError(f"Qwen3 MLX inference failed: {_qwen_err}") from _qwen_err
+
+
+import re as _re
+
+_QWEN_THINKING_TOOLS = {
+    "analyze_payload",
+    "code_audit",
+    "multi_step_plan",
+    "deep_reasoning",
+}
+
+def should_enable_thinking(tool_name: str | None, prompt_text: str, require_json: bool = False) -> bool:
+    if require_json:
+        return False
+    if tool_name and tool_name in _QWEN_THINKING_TOOLS:
+        return True
+    return len(prompt_text) > 1200
+
+def build_qwen_prompt(tokenizer, user_prompt: str, enable_thinking: bool) -> str:
+    messages = [{"role": "user", "content": user_prompt}]
+    try:
+        return tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=enable_thinking,
+        )
+    except TypeError:
+        prefix = "/think\n" if enable_thinking else "/no_think\n"
+        messages[0]["content"] = prefix + user_prompt
+        return tokenizer.apply_chat_template(
+            messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+
+def strip_think_blocks(text: str) -> str:
+    cleaned = _re.sub(r"<think>.*?</think>\s*", "", text, flags=_re.DOTALL)
+    if "<think>" in cleaned and "</think>" not in cleaned:
+        cleaned = cleaned.split("<think>", 1)[0]
+    return cleaned.strip()
 
 _flux_render_lock = threading.Lock()
 def _render_flux_9_16(prompt_text: str) -> bytes:
+    import gc
+    import io
+    import os
     import traceback
     import mlx.core as mx
-    try:
-        from mflux import Flux1, Config
-    except ImportError:
-        from mflux.models.flux.variants.txt2img.flux import Flux1
-        from mflux.models.common.config.config import Config
-        from mflux.models.common.config.model_config import ModelConfig
+    from mflux.models.flux2.cli.flux2_generate import AVAILABLE_MODELS, Flux2Klein
+
+    os.environ.setdefault("HF_HOME", os.path.expanduser("~/models/hf-cache"))
     flux = None
     try:
-        flux = Flux1.from_name(model_name="schnell", quantize=4)
+        flux = Flux2Klein(
+            model_config=AVAILABLE_MODELS["flux2-klein-4b"],
+            quantize=4,
+        )
         image = flux.generate_image(
             seed=42,
             prompt=f"{prompt_text}, vertical 9:16 composition, vibrant thumbnail style, high contrast",
-            num_inference_steps=2,
+            num_inference_steps=4,
             height=1024,
             width=576,
+            guidance=1.0,
         )
         buf = io.BytesIO()
         image.image.save(buf, format="PNG")
@@ -454,16 +539,16 @@ async def ocr_extract(
     try:
         import base64, io, pytesseract
         if file is not None:
-            raw = await file.read()
+            raw = await _read_upload_limited(file)
         elif req is not None and req.image_base64:
             b64 = req.image_base64.split(",")[-1]
-            raw = base64.b64decode(b64, validate=True)
+            raw = _decode_base64_limited(b64)
         else:
             body = await request.json()
             b64 = str(body.get("image_base64", "")).split(",")[-1]
             if not b64:
                 raise ValueError("Provide multipart file or JSON image_base64")
-            raw = base64.b64decode(b64, validate=True)
+            raw = _decode_base64_limited(b64)
         img = Image.open(io.BytesIO(raw)).convert("RGB")
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Invalid image input: {e}")
@@ -566,19 +651,19 @@ async def media_crop_pack(
         ratio = "9:16"
         max_side = 1080
         if file is not None:
-            raw = await file.read()
+            raw = await _read_upload_limited(file)
         elif req is not None and req.image_base64:
             b64 = req.image_base64.split(",")[-1]
-            raw = base64.b64decode(b64, validate=True)
-            ratio, max_side = req.ratio, req.max_side
+            raw = _decode_base64_limited(b64)
+            ratio, max_side = req.ratio, max(64, min(int(req.max_side), 2048))
         else:
             body = await request.json()
             b64 = str(body.get("image_base64", "")).split(",")[-1]
             if not b64:
                 raise ValueError("Provide multipart file or JSON image_base64")
-            raw = base64.b64decode(b64, validate=True)
+            raw = _decode_base64_limited(b64)
             ratio = str(body.get("ratio", "9:16"))
-            max_side = int(body.get("max_side", 1080))
+            max_side = max(64, min(int(body.get("max_side", 1080)), 2048))
         img = Image.open(io.BytesIO(raw))
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Invalid image input: {e}")

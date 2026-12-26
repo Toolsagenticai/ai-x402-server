@@ -1,4 +1,4 @@
-# ai-x402-server Client Examples (Base eip155:8453)
+# Toolsagenticai Client Examples (Base eip155:8453)
 
 - Base URL: https://toolsagenticai.my.id
 - Payment settlement target: 0x21AF4d445Cc10FaD750CceD0f8B21f6eD4F34c4b

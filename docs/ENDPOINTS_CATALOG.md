@@ -1,4 +1,4 @@
-# ai-x402-server Endpoint Catalog
+# Toolsagenticai Endpoint Catalog
 
 Base URL: `https://toolsagenticai.my.id` | Payment: x402 on Base (`eip155:8453`)
 
