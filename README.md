@@ -31,3 +31,16 @@
 - Scheduled Telegram digests run via `launchd` (`com.toolsagenticai.x402-digest`), replacing legacy `x402-tg-*` PM2 processes.
 - Paid endpoint verification uses `scripts/smoke_paid_1by1.py` (with `fixtures/smoke_ocr_bg.png`) and `check_pricing.py`.
 - Excluded from Git: `.env`, `venv/`, `.pm2/`, and runtime logs/states (`logs/*.jsonl`, `logs/*_state.json`).
+
+## Base Token Verdict (`/api/v1/base/token-verdict`)
+
+- Network: `eip155:8453` (USDC, `19000` atomic / `$0.019 USDC`, `payTo`: `0x21AF4d445Cc10FaD750CceD0f8B21f6eD4F34c4b`)
+
+```bash
+# 1. Cek challenge 402 & payload x402 v2
+curl -s -D - -o /dev/null \
+  "[https://toolsagenticai.my.id/api/v1/base/token-verdict?address=0x532f27101965dd16442e59d40670faf5ebb142e4&fast=true](https://toolsagenticai.my.id/api/v1/base/token-verdict?address=0x532f27101965dd16442e59d40670faf5ebb142e4&fast=true)" \
+  | awk -F': ' 'tolower($1)=="payment-required"{print $2}'
+
+# 2. Alternatif runner cepat via CLI x402scan
+npx agentcash try [https://toolsagenticai.my.id](https://toolsagenticai.my.id)
