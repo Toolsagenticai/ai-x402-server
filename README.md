@@ -37,3 +37,39 @@
 - Network: `eip155:8453` (USDC, `19000` atomic / `$0.019 USDC`, `payTo`: `0x21AF4d445Cc10FaD750CceD0f8B21f6eD4F34c4b`)
 - Quick probe: `curl -i -s "https://toolsagenticai.my.id/api/v1/base/token-verdict?address=0x532f27101965dd16442e59d40670faf5ebb142e4&fast=true"`
 - CLI runner: `npx agentcash try https://toolsagenticai.my.id`
+
+### Sample Output Shapes (Pre-Settlement Reference)
+
+- **`/api/v1/base/token-verdict` (`$0.019` USDC / `19000` atomic, `eip155:8453`):**
+
+```json
+{
+  "network": "eip155:8453",
+  "address": "0x532f27101965dd16442e59d40670faf5ebb142e4",
+  "verdict": "caution",
+  "risk_score": 0.0,
+  "signals": ["liquidity_check", "holder_concentration"],
+  "cached": true
+}
+```
+
+- **`/token-security` (Base / x402 v2):**
+
+```json
+{
+  "network": "eip155:8453",
+  "contract_verified": true,
+  "flags": [],
+  "summary": "No critical honeypot or mint-authority signals detected."
+}
+```
+
+- **`/ocr-extract` (`multipart/form-data`):**
+
+```json
+{
+  "status": "ok",
+  "text": "Extracted document text...",
+  "confidence": 0.98
+}
+```
