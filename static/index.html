@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ToolsAgenticAI — 20 x402 Micro-Services</title>
+  <title>ToolsAgenticAI — 21 x402 Micro-Services</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -48,7 +48,7 @@
           ● Health: checking
         </button>
         <span class="hidden md:inline-flex px-2.5 py-1 rounded-full border hairline text-slate-300 font-mono">
-          20 Endpoints
+          21 Endpoints
         </span>
       </div>
     
@@ -61,7 +61,7 @@
       <div class="max-w-2xl">
         <p class="text-[11px] uppercase tracking-[0.2em] text-[#e7c664] font-medium">Agentic API Infrastructure</p>
         <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.15]">
-          Twenty deterministic tools behind native 402 paywalls.
+          21 layanan mikro deterministik di balik paywall 402 native.
         </h1>
         <p class="mt-3 text-sm text-slate-400 leading-relaxed">
           Katalog produksi untuk scraping, media, audit token, copywriting, dan utilitas developer—ikon vektor seragam, harga transparan, siap integrasi.
@@ -71,7 +71,7 @@
       <div class="grid grid-cols-3 gap-2.5 shrink-0 text-left">
         <div class="surface border hairline rounded-xl px-3.5 py-2.5">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">Catalog</div>
-          <div class="mt-0.5 text-base font-semibold text-white font-mono">20</div>
+          <div class="mt-0.5 text-base font-semibold text-white font-mono">21</div>
         </div>
         <div class="surface border hairline rounded-xl px-3.5 py-2.5">
           <div class="text-[10px] uppercase tracking-wider text-slate-400">Min Price</div>
@@ -93,7 +93,7 @@
         </div>
       </div>
       <div class="flex items-center justify-between text-xs text-slate-400">
-        <span id="resultCount">Menampilkan 20 dari 20 tools</span>
+        <span id="resultCount">Menampilkan 21 dari 21 tools</span>
         <span class="font-mono text-slate-500">POST · JSON · payment-required</span>
       </div>
     </section>
@@ -163,6 +163,7 @@
       { path: "/scrape-markdown", name: "Scrape Markdown", cat: "Data & Media", price: "$0.005", icon: "globe", desc: "Ekstraksi halaman web menjadi Markdown bersih untuk agen." },
       { path: "/remove-bg", name: "Remove BG", cat: "Data & Media", price: "$0.005", icon: "layers", desc: "Segmentasi dan penghapusan latar belakang gambar otomatis." },
       { path: "/token-security", name: "Token Security", cat: "Security", price: "$0.02", icon: "shield", desc: "Audit risiko kontrak, likuiditas, dan izin token." },
+      { path: "/api/v1/base/token-verdict", name: "Base Token Verdict", cat: "Security", price: "$0.019", icon: "shield", desc: "Verdict token Base (fast/include_card, TTL 25s, 503 queue)." },
       { path: "/generate-9-16", name: "Generate 9:16", cat: "Data & Media", price: "$0.06", icon: "film", desc: "Generasi visual vertikal resolusi konten pendek." },
       { path: "/ocr-extract", name: "OCR Extract", cat: "Data & Media", price: "$0.01", icon: "scan", desc: "Ekstraksi teks terstruktur dari gambar dan dokumen." },
       { path: "/social-pack", name: "Social Pack", cat: "Content & AI", price: "$0.015", icon: "share", desc: "Paket salinan, sudut pandang, dan aset kampanye sosial." },
@@ -340,7 +341,7 @@
       <h2 class="text-lg font-semibold text-white">MCP STDIO Integration</h2>
       <p class="mt-1 text-sm text-slate-400">
         <span id="mcp-stdio-lead">Gunakan <code class="text-slate-200">list_x402_tools</code> dan <code class="text-slate-200">invoke_x402_tool</code></span>
-        untuk 20 endpoint (17 JSON, 3 multipart: <code class="text-slate-200">ocr-extract</code>,
+        untuk 21 endpoint (18 JSON, 3 multipart: <code class="text-slate-200">ocr-extract</code>,
         <code class="text-slate-200">media-crop-pack</code>, <code class="text-slate-200">remove-bg</code>).
       </p>
     </div>
@@ -426,171 +427,285 @@
 </script>
 
 <script id="toolsagenticai-i18n">
-(function () {
-  const UI = {
-    en: {
-      title: "ToolsAgenticAI — 20 x402 Micro-Services",
-      heroTitle: "20 x402 Micro-Services on Base",
-      heroSub: "Production catalog for scraping, media, token audits, copywriting, and developer utilities—uniform vector icons, transparent pricing, ready to integrate.",
-      searchPh: "Search tool, /path, or price...",
-      showing: (n, tot) => `Showing ${n} of ${tot} tools`,
-      mcpPrefix: "Use ",
-      mcpMid: " and ",
-      mcpSuffix: " for 20 endpoints (17 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg).",
-      tools: {
-        "/scrape-markdown": "Extract web pages into clean Markdown for agents.",
-        "/remove-bg": "Automatic image background segmentation and removal.",
-        "/token-security": "Audit contract risk, liquidity, and token permissions.",
-        "/generate-9-16": "Vertical visual generation for short-form content.",
-        "/ocr-extract": "Structured text extraction from images and documents.",
-        "/social-pack": "Copy bundles, angles, and social campaign assets.",
-        "/media-crop-pack": "Multi-ratio cropping & framing for distribution channels.",
-        "/hook-generator": "Sharp opening hooks for video, threads, and ads.",
-        "/text-summarize": "Concise summaries with key points and decisions.",
-        "/json-schema-repair": "Fix broken JSON to satisfy validation schemas.",
-        "/seo-meta-pack": "Title, meta description, and search tag structure.",
-        "/script-outline": "Structured script outlines per scene or segment.",
-        "/prompt-optimizer": "Instruction refinement for more consistent outputs.",
-        "/caption-translator": "Nuanced translations that stay natural.",
-        "/scene-prompt-3d": "Lighting, camera, and material specs for 3D.",
-        "/sfx-brief": "Sound effect and audio atmosphere briefs for production.",
-        "/regex-extract": "Regex patterns & structured entity extraction.",
-        "/cron-explain": "Human-readable explanations for cron schedules.",
-        "/sql-formatter": "Format and tidy SQL queries for easy auditing.",
-        "/markdown-table": "Convert raw data into clean Markdown tables."
-      }
+(function(){
+const KEY = "toolsagenticai_lang";
+const PATH_COPY = {
+    "/scrape-markdown": {
+        "en": "Cleanly extract web pages into Markdown for agents.",
+        "id": "Ekstraksi halaman web menjadi Markdown bersih untuk agen."
     },
-    id: {
-      title: "ToolsAgenticAI — 20 Layanan Mikro x402",
-      heroTitle: "20 Layanan Mikro x402 di Base",
-      heroSub: "Katalog produksi untuk scraping, media, audit token, copywriting, dan utilitas developer—ikon vektor seragam, harga transparan, siap integrasi.",
-      searchPh: "Cari tool, /path, atau harga...",
-      showing: (n, tot) => `Menampilkan ${n} dari ${tot} tools`,
-      mcpPrefix: "Gunakan ",
-      mcpMid: " dan ",
-      mcpSuffix: " untuk 20 endpoint (17 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg).",
-      tools: {
-        "/scrape-markdown": "Ekstraksi halaman web menjadi Markdown bersih untuk agen.",
-        "/remove-bg": "Segmentasi dan penghapusan latar belakang gambar otomatis.",
-        "/token-security": "Audit risiko kontrak, likuiditas, dan izin token.",
-        "/generate-9-16": "Generasi visual vertikal resolusi konten pendek.",
-        "/ocr-extract": "Ekstraksi teks terstruktur dari gambar dan dokumen.",
-        "/social-pack": "Paket salinan, sudut pandang, dan aset kampanye sosial.",
-        "/media-crop-pack": "Multi-rasio cropping & framing untuk kanal distribusi.",
-        "/hook-generator": "Variasi pembuka tajam untuk video, thread, dan iklan.",
-        "/text-summarize": "Ringkasan padat dengan poin kunci dan keputusan.",
-        "/json-schema-repair": "Perbaikan JSON rusak agar patuh skema validasi.",
-        "/seo-meta-pack": "Title, meta description, dan struktur tag pencarian.",
-        "/script-outline": "Kerangka naskah terstruktur per adegan atau segmen.",
-        "/prompt-optimizer": "Penyempurnaan instruksi agar output lebih konsisten.",
-        "/caption-translator": "Terjemahan nuansa bahasa yang tetap natural.",
-        "/scene-prompt-3d": "Spesifikasi pencahayaan, kamera, dan material 3D.",
-        "/sfx-brief": "Brief efek suara dan atmosfer audio untuk produksi.",
-        "/regex-extract": "Pola ekspresi reguler & ekstraksi entitas terformat.",
-        "/cron-explain": "Penjelasan jadwal cron dalam bahasa yang mudah dibaca.",
-        "/sql-formatter": "Format dan rapikan kueri SQL agar mudah diaudit.",
-        "/markdown-table": "Konversi data mentah menjadi tabel Markdown rapi."
-      }
+    "/remove-bg": {
+        "en": "Automatic image segmentation and background removal.",
+        "id": "Segmentasi dan penghapusan latar belakang gambar otomatis."
+    },
+    "/token-security": {
+        "en": "Audit contract risk, liquidity, and token permissions.",
+        "id": "Audit risiko kontrak, likuiditas, dan izin token."
+    },
+    "/api/v1/base/token-verdict": {
+        "en": "Base token verdict & risk synthesis ($0.019 USDC / 19000 atomic, eip155:8453).",
+        "id": "Ringkasan verdict & risiko token Base ($0.019 USDC / 19000 atomic, eip155:8453)."
+    },
+    "/generate-9-16": {
+        "en": "Vertical visual generation for short-form content.",
+        "id": "Generasi visual vertikal resolusi konten pendek."
+    },
+    "/ocr-extract": {
+        "en": "Structured text extraction from images and documents.",
+        "id": "Ekstraksi teks terstruktur dari gambar dan dokumen."
+    },
+    "/social-pack": {
+        "en": "Copy packs, angles, and assets for social campaigns.",
+        "id": "Paket salinan, sudut pandang, dan aset kampanye sosial."
+    },
+    "/media-crop-pack": {
+        "en": "Multi-aspect cropping and framing for distribution channels.",
+        "id": "Multi-rasio cropping & framing untuk kanal distribusi."
+    },
+    "/hook-generator": {
+        "en": "Sharp opening hooks for video, threads, and ads.",
+        "id": "Variasi pembuka tajam untuk video, thread, dan iklan."
+    },
+    "/text-summarize": {
+        "en": "Concise summaries with key points and decisions.",
+        "id": "Ringkasan padat dengan poin kunci dan keputusan."
+    },
+    "/json-schema-repair": {
+        "en": "Repair broken JSON so it conforms to validation schemas.",
+        "id": "Perbaikan JSON rusak agar patuh skema validasi."
+    },
+    "/seo-meta-pack": {
+        "en": "Titles, meta descriptions, and search tag structures.",
+        "id": "Title, meta description, dan struktur tag pencarian."
+    },
+    "/script-outline": {
+        "en": "Structured script outlines by scene or segment.",
+        "id": "Kerangka naskah terstruktur per adegan atau segmen."
+    },
+    "/prompt-optimizer": {
+        "en": "Instruction refinement for more consistent outputs.",
+        "id": "Penyempurnaan instruksi agar output lebih konsisten."
+    },
+    "/caption-translator": {
+        "en": "Nuanced language translation that stays natural.",
+        "id": "Terjemahan nuansa bahasa yang tetap natural."
+    },
+    "/scene-prompt-3d": {
+        "en": "Lighting, camera, and 3D material specifications.",
+        "id": "Spesifikasi pencahayaan, kamera, dan material 3D."
+    },
+    "/sfx-brief": {
+        "en": "Sound effect briefs and audio atmospheres for production.",
+        "id": "Brief efek suara dan atmosfer audio untuk produksi."
+    },
+    "/regex-extract": {
+        "en": "Regular expression patterns and formatted entity extraction.",
+        "id": "Pola ekspresi reguler & ekstraksi entitas terformat."
+    },
+    "/cron-explain": {
+        "en": "Plain-language explanations for cron schedules.",
+        "id": "Penjelasan jadwal cron dalam bahasa yang mudah dibaca."
+    },
+    "/sql-formatter": {
+        "en": "Format and clean SQL queries for easier auditing.",
+        "id": "Format dan rapikan kueri SQL agar mudah diaudit."
+    },
+    "/markdown-table": {
+        "en": "Convert raw data into clean Markdown tables.",
+        "id": "Konversi data mentah menjadi tabel Markdown rapi."
     }
-  };
-
-  function getLang() {
-    const q = new URLSearchParams(location.search).get("lang");
-    if (q === "en" || q === "id") return q;
-    try {
-      const s = localStorage.getItem("toolsagenticai_lang");
-      if (s === "en" || s === "id") return s;
-    } catch (_) {}
-    return "en";
-  }
-
-  function applyMcpLead(dict) {
-    const lead = document.getElementById("mcp-stdio-lead") || document.querySelector("#mcp-stdio p");
-    if (!lead) return;
-    const targetHtml =
-      `${dict.mcpPrefix}<code class="text-slate-200">list_x402_tools</code>` +
-      `${dict.mcpMid}<code class="text-slate-200">invoke_x402_tool</code>${dict.mcpSuffix}`;
-    if (lead.innerHTML !== targetHtml) {
-      lead.innerHTML = targetHtml;
+};
+const COPY = {
+    "en": {
+        "title": "ToolsAgenticAI — 21 x402 Micro-Services",
+        "heroEyebrow": "AGENTIC API INFRASTRUCTURE",
+        "heroTitle": "21 x402 Micro-Services on Base",
+        "heroSub": "Production catalog for scraping, media, token audits, copywriting, and developer utilities—21 endpoints live on Base.",
+        "searchPh": "Search tool, /path, or price...",
+        "endpointsBadge": "21 Endpoints",
+        "copyCurl": "Copy cURL",
+        "probe402": "Probe 402 Header",
+        "copyProbe": "Copy Result",
+        "mcpTitle": "MCP STDIO Integration",
+        "mcpLeadHtml": "Use <code class=\"text-slate-200\">list_x402_tools</code> and <code class=\"text-slate-200\">invoke_x402_tool</code> for 21 endpoints (18 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg)."
+    },
+    "id": {
+        "title": "ToolsAgenticAI — 21 Layanan Mikro x402",
+        "heroEyebrow": "INFRASTRUKTUR API AGEN",
+        "heroTitle": "21 Layanan Mikro x402 di Base",
+        "heroSub": "Katalog produksi untuk scraping, media, audit token, copywriting, dan utilitas developer—21 endpoint aktif di Base.",
+        "searchPh": "Cari tool, /path, atau harga...",
+        "endpointsBadge": "21 Endpoint",
+        "copyCurl": "Salin cURL",
+        "probe402": "Uji Header 402",
+        "copyProbe": "Salin Hasil",
+        "mcpTitle": "Integrasi MCP STDIO",
+        "mcpLeadHtml": "Gunakan <code class=\"text-slate-200\">list_x402_tools</code> dan <code class=\"text-slate-200\">invoke_x402_tool</code> untuk 21 endpoint (18 JSON, 3 multipart: ocr-extract, media-crop-pack, remove-bg)."
     }
+};
+const EXACT_PAIRS = [
+["All", "Semua"],
+["Copy URL", "Salin URL"],
+["Copy JSON", "Salin JSON"],
+["Endpoint Base:", "Base Endpoint:"],
+["POST · JSON · payment-required", "POST · JSON · butuh pembayaran"]
+];
+const TO_ID = new Map(EXACT_PAIRS);
+const TO_EN = new Map(EXACT_PAIRS.map(([a,b]) => [b,a]));
+let painting = false;
+
+function getLang(){
+try { const v = localStorage.getItem(KEY); if (v === "en" || v === "id") return v; } catch (_) {}
+const q = new URLSearchParams(location.search).get("lang");
+return (q === "en" || q === "id") ? q : "en";
+}
+
+function showingText(active, a, b){
+return active === "id" ? `Menampilkan ${a} dari ${b} tools` : `Showing ${a} of ${b} tools`;
+}
+
+function syncBadges(active){
+const label = COPY[active].endpointsBadge;
+document.querySelectorAll("header span, header div, nav span, .badge, [data-endpoints-badge], body > div span").forEach((el) => {
+  if (el.children.length > 0) return;
+  const txt = (el.textContent || "").trim();
+  if (/^(20|21)\s+endpoints?$/i.test(txt) && el.textContent !== label) {
+    el.textContent = label;
+  }
+});
+const hBtn = document.getElementById("healthBtn");
+if (hBtn) {
+  const cur = hBtn.textContent || "";
+  hBtn.textContent = active === "id"
+    ? cur.replace("Health: checking", "Kesehatan: memeriksa").replace("Health: OK", "Kesehatan: OK")
+    : cur.replace("Kesehatan: memeriksa", "Health: checking").replace("Kesehatan: OK", "Health: OK");
+}
+}
+
+function swapCards(active){
+document.querySelectorAll("#toolsGrid .tool-card, #toolsGrid article, #toolsGrid [data-path]").forEach((card) => {
+  const path = card.getAttribute("data-path") || "";
+  const pEl = card.querySelector("p");
+  if (path && PATH_COPY[path] && pEl) {
+    const nextTxt = PATH_COPY[path][active];
+    if (nextTxt && pEl.textContent !== nextTxt) pEl.textContent = nextTxt;
+  }
+});
+}
+
+function translateExact(active){
+const map = active === "id" ? TO_ID : TO_EN;
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+const nodes = [];
+while (walker.nextNode()) {
+  const n = walker.currentNode;
+  const pEl = n.parentElement;
+  if (!pEl || pEl.closest("#lang-switcher, #toolsGrid, script, style, code, pre")) continue;
+  const t = (n.nodeValue || "").trim();
+  if (map.has(t)) nodes.push([n, t, map.get(t)]);
+}
+nodes.forEach(([n, src, dst]) => {
+  if (n.nodeValue !== dst) n.nodeValue = n.nodeValue.replace(src, dst);
+});
+}
+
+function paint(lang){
+if (painting) return;
+painting = true;
+try {
+  const active = (lang === "id") ? "id" : "en";
+  const d = COPY[active];
+  try { localStorage.setItem(KEY, active); } catch (_) {}
+  document.documentElement.lang = active;
+  document.title = d.title;
+
+  const h1 = document.querySelector("h1");
+  if (h1) {
+    if (h1.textContent !== d.heroTitle) h1.textContent = d.heroTitle;
+    const eye = h1.previousElementSibling;
+    if (eye && eye.tagName === "P" && eye.textContent !== d.heroEyebrow) eye.textContent = d.heroEyebrow;
+    const sub = h1.nextElementSibling;
+    if (sub && sub.tagName === "P" && sub.textContent !== d.heroSub) sub.textContent = d.heroSub;
   }
 
-  function applyCardsAndModal(dict) {
-    const allEn = Object.values(UI.en.tools);
-    const allId = Object.values(UI.id.tools);
-    const pathRe = /(\/(?:scrape-markdown|remove-bg|token-security|generate-9-16|ocr-extract|social-pack|media-crop-pack|hook-generator|text-summarize|json-schema-repair|seo-meta-pack|script-outline|prompt-optimizer|caption-translator|scene-prompt-3d|sfx-brief|regex-extract|cron-explain|sql-formatter|markdown-table))\b/;
+  const inp = document.getElementById("searchInput");
+  if (inp) inp.placeholder = d.searchPh;
 
-    document.querySelectorAll("a, article, div, section").forEach((el) => {
-      if (el.id === "mcp-stdio" || (el.closest && el.closest("#mcp-stdio, pre, code"))) return;
-      const m = (el.textContent || "").match(pathRe);
-      if (!m) return;
-      const desc = dict.tools[m[1]];
-      if (!desc) return;
-      el.querySelectorAll("p").forEach((pEl) => {
-        if (pEl.children.length > 0) return;
-        const t = pEl.textContent.trim();
-        if ((allEn.includes(t) || allId.includes(t)) && pEl.textContent !== desc) {
-          pEl.textContent = desc;
-        }
-      });
-    });
+  const rc = document.getElementById("resultCount");
+  if (rc) {
+    const m = (rc.textContent || "").match(/(\d+)\D+(\d+)/);
+    const target = m ? showingText(active, m[1], m[2]) : showingText(active, 21, 21);
+    if (rc.textContent !== target) rc.textContent = target;
   }
 
-  function applyAll(lang) {
-    const active = (lang === "id" || lang === "en") ? lang : "en";
-    const dict = UI[active];
-    document.documentElement.lang = active;
-    document.title = dict.title;
-    try { localStorage.setItem("toolsagenticai_lang", active); } catch (_) {}
+  const copyCurl = document.getElementById("copyCurl");
+  if (copyCurl && copyCurl.textContent !== d.copyCurl) copyCurl.textContent = d.copyCurl;
+  const probe402 = document.getElementById("probe402");
+  if (probe402 && probe402.textContent !== d.probe402) probe402.textContent = d.probe402;
+  const copyProbe = document.getElementById("copyProbe");
+  if (copyProbe && copyProbe.textContent !== d.copyProbe) copyProbe.textContent = d.copyProbe;
 
-    const h1 = document.querySelector("h1");
-    if (h1) h1.textContent = dict.heroTitle;
-    const heroP = h1 && h1.nextElementSibling;
-    if (heroP && heroP.tagName === "P") heroP.textContent = dict.heroSub;
-
-    const search = document.getElementById("searchInput");
-    if (search) search.placeholder = dict.searchPh;
-
-    const countEl = document.getElementById("resultCount");
-    if (countEl) {
-      const m = (countEl.textContent || "").match(/(\d+)\D+(\d+)/);
-      if (m) countEl.textContent = dict.showing(m[1], m[2]);
-    }
-
-    applyMcpLead(dict);
-    applyCardsAndModal(dict);
-
-    document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
-      const on = btn.getAttribute("data-lang") === active;
-      btn.classList.toggle("bg-white/20", on);
-      btn.classList.toggle("text-white", on);
-    });
+  const mcpSec = document.getElementById("mcp-stdio");
+  if (mcpSec) {
+    const mh2 = mcpSec.querySelector("h2");
+    if (mh2 && mh2.textContent !== d.mcpTitle) mh2.textContent = d.mcpTitle;
   }
+  const lead = document.getElementById("mcp-stdio-lead");
+  if (lead && lead.innerHTML !== d.mcpLeadHtml) lead.innerHTML = d.mcpLeadHtml;
 
-  function boot() {
-    const initial = getLang();
-    document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
-      if (btn.dataset.bound) return;
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => {
-        const next = btn.getAttribute("data-lang");
-        applyAll(next);
-        setTimeout(() => applyAll(getLang()), 120);
-      });
-    });
-    applyAll(initial);
-    setTimeout(() => applyAll(getLang()), 200);
+  syncBadges(active);
+  swapCards(active);
 
-    document.addEventListener("click", () => {
-      setTimeout(() => applyAll(getLang()), 60);
-    }, true);
-  }
+      const modal = document.getElementById("modal");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalPathEl = document.getElementById("modalPath");
+      if (modal && modalDesc) { const rawPath = (modalPathEl && modalPathEl.textContent ? modalPathEl.textContent : "").trim(); const normPath = rawPath.replace(/^(GET|POST|PUT|DELETE|PATCH)\s+/i, "").trim(); if (normPath && typeof PATH_COPY !== "undefined" && PATH_COPY[normPath] && PATH_COPY[normPath][active]) { const nextDesc = PATH_COPY[normPath][active]; if (modalDesc.textContent !== nextDesc) modalDesc.textContent = nextDesc; } }
+      const modalMeta = document.getElementById("modalMeta");
+      if (modalMeta) { const t = modalMeta.textContent || ""; const nextMeta = active === "id" ? t.replace("Category:", "Kategori:").replace("Price:", "Harga:") : t.replace("Kategori:", "Category:").replace("Harga:", "Price:"); if (modalMeta.textContent !== nextMeta) modalMeta.textContent = nextMeta; }
+  translateExact(active);
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  document.querySelectorAll("#lang-switcher [data-lang]").forEach((btn) => {
+    const on = btn.getAttribute("data-lang") === active;
+    btn.classList.toggle("bg-white/20", on);
+    btn.classList.toggle("text-white", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+} finally {
+  painting = false;
+}
+}
+
+window.__toolsagenticaiPaintLang = paint;
+
+document.addEventListener("click", (ev) => {
+const btn = ev.target && ev.target.closest ? ev.target.closest("#lang-switcher [data-lang]") : null;
+if (!btn) return;
+ev.preventDefault();
+const next = btn.getAttribute("data-lang");
+if (next === "en" || next === "id") {
+  paint(next);
+  setTimeout(() => paint(next), 120);
+}
+}, true);
+
+function setupObservers(){
+const targets = ["toolsGrid", "categoryBar", "modal"].map((id) => document.getElementById(id)).filter(Boolean);
+if (!targets.length || typeof MutationObserver === "undefined") return;
+let timer = null;
+const obs = new MutationObserver(() => {
+  if (painting) return;
+  clearTimeout(timer);
+  timer = setTimeout(() => paint(getLang()), 40);
+});
+targets.forEach((t) => obs.observe(t, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] }));
+}
+
+if (document.readyState === "loading") {
+document.addEventListener("DOMContentLoaded", () => { paint(getLang()); setupObservers(); });
+} else {
+paint(getLang());
+setupObservers();
+}
 })();
 </script>
 </body>

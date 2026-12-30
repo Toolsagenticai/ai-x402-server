@@ -18,7 +18,7 @@ _rembg_session = new_session("isnet-general-use")
 from PIL import Image
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.responses import PlainTextResponse, FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from dotenv import load_dotenv
@@ -42,6 +42,14 @@ FACILITATOR_URL = "https://facilitator.payai.network"
 app = FastAPI(title="MacMini M4 AI Micro-Services", version="1.0.0")
 logger = logging.getLogger("ai_api_server")
 app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/.well-known/x402list.txt", include_in_schema=False)
+def well_known_x402list():
+    token_file = Path(__file__).resolve().parent / "static" / ".well-known" / "x402list.txt"
+    if not token_file.exists():
+        raise HTTPException(status_code=404, detail="Not Found")
+    return PlainTextResponse(token_file.read_text(encoding="utf-8").strip() + "\n")
+
 
 _JWT_CACHE: dict[str, object] = {"token": "", "exp": 0.0}
 
@@ -102,105 +110,165 @@ facilitator = HTTPFacilitatorClient(
 server = x402ResourceServer(facilitator)
 server.register(NETWORK, ExactEvmServerScheme())
 
+def _bazaar_ext(description: str, kind: str = "json") -> dict:
+    if kind == "multipart":
+        input_schema = {
+            "type": "object",
+            "properties": {"file": {"type": "string", "format": "binary"}},
+            "required": ["file"],
+        }
+    else:
+        input_schema = {"type": "object", "additionalProperties": True}
+    return {
+        "bazaar": {
+            "info": {
+                "input": {
+                    "type": "http",
+                    "method": "POST",
+                    "contentType": "multipart/form-data" if kind == "multipart" else "application/json",
+                },
+                "output": {"type": "application/json"},
+            },
+            "schema": {
+                "description": description,
+                "input": input_schema,
+                "output": {"type": "object", "additionalProperties": True},
+            },
+        }
+    }
+
+
 routes = {
     "POST /scrape-markdown": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Clean Web-to-Markdown scraper using residential IP. Input JSON: {'url': 'https://...'}",
+        extensions=_bazaar_ext("Clean Web-to-Markdown scraper using residential IP. Input JSON: {'url': 'https://...'}", "json"),
         mime_type="application/json",
     ),
     "POST /remove-bg": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Fast AI background remover returning transparent PNG. Input JSON: {'image_base64': '...'}",
+        extensions=_bazaar_ext("Fast AI background remover returning transparent PNG. Input JSON: {'image_base64': '...'}", "json"),
         mime_type="image/png",
     ),
     "POST /token-security": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.02", network=NETWORK)],
         description="Smart contract & token security risk audit in JSON. Input JSON: {'contract_code': '...'}",
+        extensions=_bazaar_ext("Smart contract & token security risk audit in JSON. Input JSON: {'contract_code': '...'}", "json"),
         mime_type="application/json",
     ),
     "POST /generate-9-16": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.06", network=NETWORK)],
         description="Vertical 9:16 thumbnail image generator (768x1344) for Shorts/Reels. Input JSON: {'prompt': '...'}",
+        extensions=_bazaar_ext("Vertical 9:16 thumbnail image generator (768x1344) for Shorts/Reels. Input JSON: {'prompt': '...'}", "json"),
         mime_type="image/png",
     ),    "POST /ocr-extract": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.01", network=NETWORK)],
         description="Extract text and lines from receipt, slide, or screenshot. Multipart file or JSON base64.",
+        extensions=_bazaar_ext("Extract text and lines from receipt, slide, or screenshot. Multipart file or JSON base64.", "multipart"),
         mime_type="application/json",
     ),
     "POST /social-pack": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.015", network=NETWORK)],
         description="Turn topic, text, or URL into hook, caption, hashtags, and alt_text JSON.",
+        extensions=_bazaar_ext("Turn topic, text, or URL into hook, caption, hashtags, and alt_text JSON.", "json"),
         mime_type="application/json",
     ),
     "POST /media-crop-pack": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.008", network=NETWORK)],
         description="Crop/fit image to 9:16, 1:1, or 16:9 PNG pack via multipart file or JSON base64.",
+        extensions=_bazaar_ext("Crop/fit image to 9:16, 1:1, or 16:9 PNG pack via multipart file or JSON base64.", "multipart"),
         mime_type="application/json",
     ),
     "POST /hook-generator": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Generate short hooks for Reels/Shorts/TikTok. Input JSON: {'topic': '...', 'count': 5}.",
+        extensions=_bazaar_ext("Generate short hooks for Reels/Shorts/TikTok. Input JSON: {'topic': '...', 'count': 5}.", "json"),
         mime_type="application/json",
     ),
     "POST /text-summarize": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Summarize text into bullets and TL;DR. Input JSON: {'text': '...', 'max_bullets': 5}.",
+        extensions=_bazaar_ext("Summarize text into bullets and TL;DR. Input JSON: {'text': '...', 'max_bullets': 5}.", "json"),
         mime_type="application/json",
     ),
     "POST /json-schema-repair": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Repair broken JSON text into valid JSON object. Input JSON: {'raw': '...'}.",
+        extensions=_bazaar_ext("Repair broken JSON text into valid JSON object. Input JSON: {'raw': '...'}.", "json"),
         mime_type="application/json",
     ),
 
     "POST /seo-meta-pack": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Generate SEO title, meta description, slug, and keywords. Input JSON: {'topic': '...'}",
+        extensions=_bazaar_ext("Generate SEO title, meta description, slug, and keywords. Input JSON: {'topic': '...'}", "json"),
         mime_type="application/json",
     ),
     "POST /script-outline": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.008", network=NETWORK)],
         description="Create short video beat sheet. Input JSON: {'topic': '...', 'duration_sec': 60}",
+        extensions=_bazaar_ext("Create short video beat sheet. Input JSON: {'topic': '...', 'duration_sec': 60}", "json"),
         mime_type="application/json",
     ),
     "POST /prompt-optimizer": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Tighten prompt text for lower token waste. Input JSON: {'prompt': '...'}",
+        extensions=_bazaar_ext("Tighten prompt text for lower token waste. Input JSON: {'prompt': '...'}", "json"),
         mime_type="application/json",
     ),
     "POST /caption-translator": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Translate short captions with tone hint. Input JSON: {'text': '...', 'target_lang': 'en', 'tone': 'natural'}",
+        extensions=_bazaar_ext("Translate short captions with tone hint. Input JSON: {'text': '...', 'target_lang': 'en', 'tone': 'natural'}", "json"),
         mime_type="application/json",
     ),
     "POST /scene-prompt-3d": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.008", network=NETWORK)],
         description="Build 3D scene/lighting/camera prompt brief. Input JSON: {'subject': '...', 'style': 'cycles'}",
+        extensions=_bazaar_ext("Build 3D scene/lighting/camera prompt brief. Input JSON: {'subject': '...', 'style': 'cycles'}", "json"),
         mime_type="application/json",
     ),
     "POST /sfx-brief": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Generate SFX and ambience cue brief. Input JSON: {'scene': '...', 'duration_sec': 5}",
+        extensions=_bazaar_ext("Generate SFX and ambience cue brief. Input JSON: {'scene': '...', 'duration_sec': 5}", "json"),
         mime_type="application/json",
     ),
     "POST /regex-extract": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Extract matches using regex pattern. Input JSON: {'text': '...', 'pattern': '...'}",
+        extensions=_bazaar_ext("Extract matches using regex pattern. Input JSON: {'text': '...', 'pattern': '...'}", "json"),
         mime_type="application/json",
     ),
     "POST /cron-explain": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Explain 5-field cron expression. Input JSON: {'expr': '0 * * * *'}",
+        extensions=_bazaar_ext("Explain 5-field cron expression. Input JSON: {'expr': '0 * * * *'}", "json"),
         mime_type="application/json",
     ),
     "POST /sql-formatter": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Format SQL query keywords cleanly. Input JSON: {'sql': 'select ...'}",
+        extensions=_bazaar_ext("Format SQL query keywords cleanly. Input JSON: {'sql': 'select ...'}", "json"),
         mime_type="application/json",
     ),
     "POST /markdown-table": RouteConfig(
         accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.005", network=NETWORK)],
         description="Convert rows/CSV-like text to Markdown table. Input JSON: {'rows': [[...]]}",
+        extensions=_bazaar_ext("Convert rows/CSV-like text to Markdown table. Input JSON: {'rows': [[...]]}", "json"),
+        mime_type="application/json",
+    ),
+    "GET /api/v1/base/token-verdict": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.019", network=NETWORK)],
+        description="AI-driven Base token risk verdict (GET). Query: address, fast, include_card",
+        extensions=_bazaar_ext("AI-driven Base token risk verdict (GET). Query: address, fast, include_card", "json"),
+        mime_type="application/json",
+    ),
+    "POST /api/v1/base/token-verdict": RouteConfig(
+        accepts=[PaymentOption(scheme="exact", pay_to=PAY_TO, price="$0.019", network=NETWORK)],
+        description="AI-driven Base token risk verdict (POST). Input JSON: {'address': '0x...', 'fast': false, 'include_card': false}",
+        extensions=_bazaar_ext("AI-driven Base token risk verdict (POST). Input JSON: {'address': '0x...', 'fast': false, 'include_card': false}", "json"),
         mime_type="application/json",
     ),
 }
@@ -252,7 +320,12 @@ async def failure_ledger_middleware(request: Request, call_next):
         })
         raise
 
-    if response.status_code >= 400 and response.status_code != 402 and not (response.status_code in (404, 405) and cost_usd == 0.0 and _payer_hint(request) is None):
+    is_unpaid_client_err = (
+        response.status_code in (404, 405, 422)
+        and cost_usd == 0.0
+        and _payer_hint(request) is None
+    )
+    if response.status_code >= 400 and response.status_code != 402 and not is_unpaid_client_err:
         _append_failed_charge({
             "ts": datetime.now(timezone.utc).isoformat(),
             "request_id": req_id,
@@ -906,3 +979,346 @@ async def markdown_table(req: MarkdownTableReq):
     sep = "| " + " | ".join("---" for _ in range(cols)) + " |"
     body = ["| " + " | ".join(str(c) for c in r[:cols]) + " |" for r in req.rows[1:]]
     return {"markdown": "\n".join([header, sep, *body])}
+
+
+# --- token-verdict integration ---
+async def _qwen3_mlx_verdict_runner(prompt: str) -> str:
+    import asyncio
+    from mlx_lm import generate as _mlx_generate, load as _mlx_load
+    global _QWEN3_MLX_BUNDLE
+
+    def _run_sync() -> str:
+        global _QWEN3_MLX_BUNDLE
+        if "_QWEN3_MLX_BUNDLE" not in globals():
+            _QWEN3_MLX_BUNDLE = _mlx_load("mlx-community/Qwen3-8B-4bit")
+        _q_model, _q_tok = _QWEN3_MLX_BUNDLE
+        formatted_prompt = build_qwen_prompt(_q_tok, prompt, enable_thinking=False)
+        raw_out = _mlx_generate(
+            _q_model,
+            _q_tok,
+            prompt=formatted_prompt,
+            max_tokens=512,
+            verbose=False,
+        )
+        return strip_think_blocks(raw_out).strip()
+
+    return await asyncio.to_thread(_run_sync)
+
+from routers.token_verdict import router as _token_verdict_router
+import routers.token_verdict as _tv_mod
+
+_wired = False
+for _attr in ("engine", "_engine"):
+    _eng = getattr(_tv_mod, _attr, None)
+    if _eng is not None and hasattr(_eng, "mlx_runner"):
+        _eng.mlx_runner = _qwen3_mlx_verdict_runner
+        _wired = True
+        break
+
+if not _wired:
+    try:
+        import services.token_verdict_engine as _tv_eng_mod
+        for _attr in ("engine", "_engine", "default_engine"):
+            _eng = getattr(_tv_eng_mod, _attr, None)
+            if _eng is not None and hasattr(_eng, "mlx_runner"):
+                _eng.mlx_runner = _qwen3_mlx_verdict_runner
+                _wired = True
+                break
+    except Exception:
+        pass
+
+import sys as _sys; print("token-verdict mlx_runner wired:", _wired, file=_sys.stderr)
+if not _wired and hasattr(_tv_mod, "_get_engine"):
+    _orig_get_engine = _tv_mod._get_engine
+    def _wired_get_engine(*args, **kwargs):
+        _inst = _orig_get_engine(*args, **kwargs)
+        if _inst is not None and getattr(_inst, "mlx_runner", None) is None:
+            _inst.mlx_runner = _qwen3_mlx_verdict_runner
+        return _inst
+    _tv_mod._get_engine = _wired_get_engine
+    _wired = True
+app.include_router(_token_verdict_router)
+# === MCP_SERVER_INTEGRATION_START ===
+import base64 as _mcp_base64
+import json as _mcp_json
+import os as _mcp_os
+from pathlib import Path as _mcp_Path
+from typing import Any as _mcp_Any
+Any = _mcp_Any
+import httpx as _mcp_httpx
+from pydantic import BaseModel as _mcp_BaseModel
+
+_MCP_BASE_URL = _mcp_os.getenv("X402_API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+_MCP_TIMEOUT_S = float(_mcp_os.getenv("X402_MCP_TIMEOUT_S", "300"))
+
+TOOL_ENDPOINTS: dict[str, dict[str, Any]] = {
+    "sql_formatter": {"path": "/sql-formatter", "kind": "json"},
+    "json_schema_repair": {"path": "/json-schema-repair", "kind": "json"},
+    "markdown_table": {"path": "/markdown-table", "kind": "json"},
+    "regex_extract": {"path": "/regex-extract", "kind": "json"},
+    "cron_explain": {"path": "/cron-explain", "kind": "json"},
+    "text_summarize": {"path": "/text-summarize", "kind": "json"},
+    "prompt_optimizer": {"path": "/prompt-optimizer", "kind": "json"},
+    "caption_translator": {"path": "/caption-translator", "kind": "json"},
+    "hook_generator": {"path": "/hook-generator", "kind": "json"},
+    "script_outline": {"path": "/script-outline", "kind": "json"},
+    "seo_meta_pack": {"path": "/seo-meta-pack", "kind": "json"},
+    "social_pack": {"path": "/social-pack", "kind": "json"},
+    "sfx_brief": {"path": "/sfx-brief", "kind": "json"},
+    "scene_prompt_3d": {"path": "/scene-prompt-3d", "kind": "json"},
+    "scrape_markdown": {"path": "/scrape-markdown", "kind": "json"},
+    "ocr_extract": {"path": "/ocr-extract", "kind": "multipart"},
+    "media_crop_pack": {"path": "/media-crop-pack", "kind": "multipart"},
+    "token_security": {"path": "/token-security", "kind": "json"},
+    "base_token_verdict": {"path": "/api/v1/base/token-verdict", "kind": "json"},
+    "remove_bg": {"path": "/remove-bg", "kind": "multipart"},
+    "generate_9_16": {"path": "/generate-9-16", "kind": "json"},
+}
+
+def _decode_payment_required(header_val: str | None) -> _mcp_Any:
+    if not header_val:
+        return None
+    try:
+        padded = header_val + "=" * (-len(header_val) % 4)
+        raw = _mcp_base64.b64decode(padded).decode("utf-8", errors="replace")
+        return _mcp_json.loads(raw)
+    except Exception:
+        return header_val
+
+async def call_x402_tool(
+    tool_name: str,
+    payload: dict[str, _mcp_Any] | None = None,
+    file_path: str | None = None,
+    payment_signature: str | None = None,
+) -> dict[str, _mcp_Any]:
+    spec = TOOL_ENDPOINTS.get(tool_name)
+    if not spec:
+        return {"ok": False, "retryable": False, "error": f"Unknown tool: {tool_name}"}
+
+    headers: dict[str, str] = {}
+    if payment_signature:
+        headers["PAYMENT-SIGNATURE"] = payment_signature
+        headers["X-PAYMENT"] = payment_signature
+
+    url = f"{_MCP_BASE_URL}{spec['path']}"
+    async with _mcp_httpx.AsyncClient(timeout=_MCP_TIMEOUT_S) as client:
+        if spec["kind"] == "multipart":
+            if not file_path or not _mcp_Path(file_path).is_file():
+                return {
+                    "ok": False,
+                    "status_code": 422,
+                    "retryable": False,
+                    "error": "Valid local file_path is required for multipart tool",
+                }
+            p = _mcp_Path(file_path)
+            files = {"file": (p.name, p.read_bytes(), "application/octet-stream")}
+            data = {k: str(v) for k, v in (payload or {}).items()}
+            resp = await client.post(url, headers=headers, data=data, files=files)
+        else:
+            resp = await client.post(url, headers=headers, json=payload or {})
+
+    meta = {
+        "request_id": resp.headers.get("x-request-id"),
+        "path": spec["path"],
+    }
+
+    if resp.status_code == 402:
+        return {
+            "ok": False,
+            "status_code": 402,
+            "retryable": False,
+            "requires_payment": True,
+            "meta": meta,
+            "payment_required": _decode_payment_required(resp.headers.get("payment-required")),
+        }
+
+    if resp.status_code in (400, 422):
+        return {
+            "ok": False,
+            "status_code": resp.status_code,
+            "retryable": False,
+            "meta": meta,
+            "error": resp.text[:1000],
+        }
+
+    if resp.status_code >= 500 or resp.status_code == 429:
+        return {
+            "ok": False,
+            "status_code": resp.status_code,
+            "retryable": True,
+            "meta": meta,
+            "error": resp.text[:1000],
+        }
+
+    content_type = resp.headers.get("content-type", "")
+    if "application/json" in content_type:
+        body: _mcp_Any = resp.json()
+    else:
+        body = {
+            "base64_bytes": _mcp_base64.b64encode(resp.content).decode("ascii"),
+            "content_type": content_type,
+        }
+
+    return {
+        "ok": True,
+        "status_code": resp.status_code,
+        "meta": meta,
+        "result": body,
+    }
+
+class _McpInvokeReq(_mcp_BaseModel):
+    tool_name: str
+    payload: dict[str, _mcp_Any] | None = None
+    file_path: str | None = None
+    payment_signature: str | None = None
+
+@app.get("/mcp/tools")
+def mcp_list_tools():
+    return {"base_url": _MCP_BASE_URL, "count": len(TOOL_ENDPOINTS), "tools": TOOL_ENDPOINTS}
+
+@app.post("/mcp/invoke")
+async def mcp_invoke_tool(req: _McpInvokeReq):
+    return await call_x402_tool(
+        tool_name=req.tool_name,
+        payload=req.payload,
+        file_path=req.file_path,
+        payment_signature=req.payment_signature,
+    )
+# === MCP_SERVER_INTEGRATION_END ===
+
+# === X402_BAZAAR_CATALOG_START ===
+@app.api_route("/.well-known/x402-bazaar.json", methods=["GET", "POST"], include_in_schema=False)
+def well_known_x402_bazaar():
+    pay_to = globals().get("PAY_TO", "")
+    network = globals().get("NETWORK", "eip155:8453")
+    tools_meta = {}
+    for name, spec in TOOL_ENDPOINTS.items():
+        path = spec["path"]
+        kind = spec["kind"]
+        price_usd = 0.0
+        if "_route_price_usd" in globals():
+            try:
+                price_usd = float(_route_price_usd("POST", path))
+            except Exception:
+                price_usd = 0.0
+        tools_meta[name] = {
+            "path": path,
+            "url": f"https://toolsagenticai.my.id{path}",
+            "kind": kind,
+            "payment": {
+                "scheme": "exact",
+                "network": network,
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "amount_atomic_usd_6": str(int(round(price_usd * 1_000_000))),
+                "payTo": pay_to,
+            },
+            "extensions": {
+                "bazaar": {
+                    "info": {
+                        "input": {"type": "http", "method": "POST", "contentType": "multipart/form-data" if kind == "multipart" else "application/json"},
+                        "output": {"type": "application/json"},
+                    },
+                    "schema": {
+                        "input": {
+                            "type": "object",
+                            "properties": {"file": {"type": "string", "format": "binary"}} if kind == "multipart" else {},
+                            "additionalProperties": True,
+                        },
+                        "output": {"type": "object", "additionalProperties": True},
+                    },
+                }
+            },
+        }
+    return {
+        "x402Version": 2,
+        "extensions": {
+            "bazaar": {
+                "version": 1,
+                "count": len(tools_meta),
+                "tools": tools_meta,
+            }
+        },
+    }
+# === X402_BAZAAR_CATALOG_END ===
+
+# === MCP_JSONRPC_ENDPOINT_START ===
+@app.get("/.well-known/agent-card.json", include_in_schema=False)
+def well_known_agent_card():
+    return {
+        "name": "Toolsagenticai",
+        "url": "https://toolsagenticai.my.id",
+        "mcpEndpoint": "https://toolsagenticai.my.id/mcp",
+        "bazaarCatalog": "https://toolsagenticai.my.id/.well-known/x402-bazaar.json",
+        "toolsCount": len(TOOL_ENDPOINTS),
+    }
+
+@app.get("/mcp")
+async def mcp_get_info():
+    return JSONResponse(
+        status_code=200,
+        content={
+            "name": "Toolsagenticai",
+            "transport": "jsonrpc-http",
+            "endpoint": "/mcp",
+            "tools_count": len(TOOL_ENDPOINTS),
+        },
+    )
+
+@app.post("/mcp")
+async def mcp_jsonrpc_endpoint(request: Request):
+    try:
+        body = await request.json()
+    except Exception:
+        return JSONResponse(
+            status_code=400,
+            content={"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}},
+        )
+    msg_id = body.get("id")
+    method = body.get("method", "")
+    params = body.get("params") or {}
+
+    if method == "initialize":
+        return {
+            "jsonrpc": "2.0",
+            "id": msg_id,
+            "result": {
+                "protocolVersion": "2024-11-05",
+                "capabilities": {"tools": {}},
+                "serverInfo": {"name": "Toolsagenticai", "version": "1.0.0"},
+            },
+        }
+    if method == "notifications/initialized":
+        return JSONResponse(status_code=202, content={})
+    if method == "tools/list":
+        tools_list = [
+            {
+                "name": name,
+                "description": f"x402 endpoint {spec['path']} ({spec['kind']})",
+                "inputSchema": {"type": "object", "additionalProperties": True},
+            }
+            for name, spec in TOOL_ENDPOINTS.items()
+        ]
+        return {"jsonrpc": "2.0", "id": msg_id, "result": {"tools": tools_list}}
+    if method == "tools/call":
+        tool_name = params.get("name", "")
+        arguments = params.get("arguments") or {}
+        result = await call_x402_tool(
+            tool_name=tool_name,
+            payload=arguments.get("payload") if isinstance(arguments, dict) and "payload" in arguments else arguments,
+            file_path=arguments.get("file_path") if isinstance(arguments, dict) else None,
+            payment_signature=arguments.get("payment_signature") if isinstance(arguments, dict) else None,
+        )
+        return {
+            "jsonrpc": "2.0",
+            "id": msg_id,
+            "result": {
+                "content": [{"type": "text", "text": _mcp_json.dumps(result)}],
+                "isError": not bool(result.get("ok")),
+            },
+        }
+    return {
+        "jsonrpc": "2.0",
+        "id": msg_id,
+        "error": {"code": -32601, "message": f"Method not found: {method}"},
+    }
+# === MCP_JSONRPC_ENDPOINT_END ===

@@ -1,4 +1,6 @@
 # ToolsAgenticAI (`ai-x402-server`)
+
+[![Toolsagenticai x402 API on x402-list](https://x402-list.com/badge/toolsagenticai-x402-api.svg)](https://x402-list.com/services/toolsagenticai-x402-api)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/toolsagenticai/ai-x402-server)
 21 x402 pay-per-call micro-services on **Base (`eip155:8453`, USDC)** with **MCP STDIO** support (`list_x402_tools` and `invoke_x402_tool`).
 
