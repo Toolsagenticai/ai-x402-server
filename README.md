@@ -4,6 +4,8 @@
 
 [![Toolsagenticai x402 API on x402-list](https://x402-list.com/badge/toolsagenticai-x402-api.svg)](https://x402-list.com/services/toolsagenticai-x402-api)
 
+[![ai x402 server MCP MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Toolsagenticai/ai-x402-server/badges/score.svg)](https://glama.ai/mcp/servers/Toolsagenticai/ai-x402-server)
+
 - **Live Landing / Tunnel:** https://toolsagenticai.my.id
 - **Payment Protocol:** x402 Exact (`eip155:8453`)
 - **Verified Smoke Test:** `POST /sql-formatter` (`$0.005`, `402` -> `200 OK`, `4653.8 ms`)
