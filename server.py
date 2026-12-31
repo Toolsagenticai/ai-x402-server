@@ -127,12 +127,19 @@ def _bazaar_ext(description: str, kind: str = "json") -> dict:
                     "method": "POST",
                     "contentType": "multipart/form-data" if kind == "multipart" else "application/json",
                 },
-                "output": {"type": "application/json"},
+                "output": {
+                    "type": "application/json",
+                    "example": {"ok": True, "result": "example output"},
+                },
             },
             "schema": {
                 "description": description,
                 "input": input_schema,
-                "output": {"type": "object", "additionalProperties": True},
+                "output": {
+                    "type": "object",
+                    "additionalProperties": True,
+                    "example": {"ok": True, "result": "example output"},
+                },
             },
         }
     }
@@ -1216,7 +1223,10 @@ def well_known_x402_bazaar():
                 "bazaar": {
                     "info": {
                         "input": {"type": "http", "method": "POST", "contentType": "multipart/form-data" if kind == "multipart" else "application/json"},
-                        "output": {"type": "application/json"},
+                        "output": {
+                            "type": "application/json",
+                            "example": {"ok": True, "result": "example output"},
+                        },
                     },
                     "schema": {
                         "input": {
@@ -1224,7 +1234,11 @@ def well_known_x402_bazaar():
                             "properties": {"file": {"type": "string", "format": "binary"}} if kind == "multipart" else {},
                             "additionalProperties": True,
                         },
-                        "output": {"type": "object", "additionalProperties": True},
+                        "output": {
+                            "type": "object",
+                            "additionalProperties": True,
+                            "example": {"ok": True, "result": "example output"},
+                        },
                     },
                 }
             },
